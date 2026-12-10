@@ -312,3 +312,10 @@ h3.recipeAge {
     align-items: center;
 }
 
+.likeButton button{
+    color:red;
+    background: transparent;
+    border: none;
+    font-size: 5rem;
+}
+

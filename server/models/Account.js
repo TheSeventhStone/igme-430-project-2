@@ -33,6 +33,10 @@ const AccountSchema = new mongoose.Schema({
     type: String,
     required: true,
   },
+  likedPosts: {
+    type: [mongoose.Schema.ObjectId],
+    default: [],
+  },
   createdDate: {
     type: Date,
     default: Date.now,

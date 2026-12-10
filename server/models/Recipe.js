@@ -28,6 +28,11 @@ const RecipeSchema = new mongoose.Schema({
         required: true,
         trim: true,
     },
+    likeCount: {
+        type: Number,
+        default: 0,
+
+    },
     createdDate: {
         type: Date,
         default: Date.now,
