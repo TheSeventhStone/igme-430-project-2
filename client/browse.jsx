@@ -17,11 +17,11 @@ const UserRecipeCount = (props) => {
       setCount(results.recipes.length);
     };
     loadRecipeCount();
-  },[recipeCount]);
+  }, [recipeCount]);
   if (recipeCount === 0) {
     return <span>No recipes</span>;
   }
-  if(recipeCount === 1){
+  if (recipeCount === 1) {
     return <span>1 recipe</span>;
   }
   return <span>{recipeCount} recipes</span>;
@@ -51,11 +51,13 @@ const UserList = (props) => {
     return (
       //gets user recipe count
       <div key={user._id} className="user">
-        <img
-          src="assets/img/profile.svg"
-          alt="profile"
-          className="recipeFace"
-        />
+        <a href={`/users/${user.username}`}>
+          <img
+            src="assets/img/profile.svg"
+            alt="profile"
+            className="recipeFace"
+          />
+        </a>
         <h3 className="recipeName">{user.username}</h3>
         <h3 className="recipeCreator">
           <UserRecipeCount username={user.username} />

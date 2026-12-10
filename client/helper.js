@@ -3,8 +3,8 @@
    end in an error.
 */
 const handleError = (message) => {
-  document.getElementById('errorMessage').textContent = message;
-  document.getElementById('recipeMessage').classList.remove('hidden');
+  document.getElementById("errorMessage").textContent = message;
+  document.getElementById("recipeMessage").classList.remove("hidden");
 };
 
 /* Sends post requests to the server using fetch. Will look for various
@@ -12,36 +12,35 @@ const handleError = (message) => {
 */
 const sendPost = async (url, data, handler) => {
   const response = await fetch(url, {
-    method: 'POST',
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
     body: JSON.stringify(data),
   });
 
   const result = await response.json();
-  document.getElementById('recipeMessage').classList.add('hidden');
+  document.getElementById("recipeMessage").classList.add("hidden");
 
-  if(result.redirect) {
+  if (result.redirect) {
     window.location = result.redirect;
   }
 
-  if(result.error) {
+  if (result.error) {
     handleError(result.error);
   }
 
-  if(handler){
-    if(handler === "r"){
+  if (handler) {
+    if (handler === "r") {
       return result;
-    }
-    else{
+    } else {
       handler(result);
     }
   }
 };
 
 const hideError = () => {
-    document.getElementById("recipeMessage").classList.add("hidden");
+  document.getElementById("recipeMessage").classList.add("hidden");
 };
 
 //handles special characters in text inputs, restores to text AFTER the processing for safety purposes
@@ -50,28 +49,41 @@ const fixSpecial = (text) => {
   const fixedText = dom.parseFromString(text, "text/html");
   console.log(fixedText.body.textContent);
   return fixedText.body.textContent;
-}
+};
 
 //handles dropdown buttons for recipes
-const toggleDrop = (id,button) => {
+const toggleDrop = (id, button, isUsers) => {
   const down = "assets/img/dropdown.svg";
   const up = "assets/img/dropup.svg";
   document.getElementById(id).classList.toggle("hidden");
   console.log(document.getElementById(button).querySelector("img").src);
-  if(document.getElementById(button).querySelector("img").getAttribute("src") === down){
-    document.getElementById(button).firstChild.src = up;
+
+  if (!isUsers) {
+    if (
+      document
+        .getElementById(button)
+        .querySelector("img")
+        .getAttribute("src") === down
+    ) {
+      document.getElementById(button).firstChild.src = up;
+    } else {
+      document.getElementById(button).firstChild.src = down;
+    }
   }
   else{
-    document.getElementById(button).firstChild.src = down;
+    if(document.getElementById(button).querySelector("img").getAttribute("src") === `../${down}`){
+    document.getElementById(button).firstChild.src = `../${up}`;
   }
-
-}
-
+  else{
+    document.getElementById(button).firstChild.src = `../${down}`;
+  }
+  }
+};
 
 module.exports = {
-    handleError,
-    sendPost,
-    hideError,
-    fixSpecial,
-    toggleDrop,
+  handleError,
+  sendPost,
+  hideError,
+  fixSpecial,
+  toggleDrop,
 };

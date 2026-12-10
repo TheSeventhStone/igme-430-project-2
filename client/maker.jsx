@@ -95,7 +95,7 @@ const RecipeList = (props) => {
           />
           <h3 className="recipeName">{helper.fixSpecial(recipe.name)}</h3>
           <h3 className="recipeCreator">Created By: {recipe.creator}</h3>
-          <button className="recipeDrop" type="button" id={buttonID} onClick={() => {helper.toggleDrop(recipeID, buttonID)}}><img src="assets/img/dropdown.svg"></img></button>
+          <button className="recipeDrop" type="button" id={buttonID} onClick={() => {helper.toggleDrop(recipeID, buttonID, false)}}><img src="assets/img/dropdown.svg"></img></button>
         </div>
         <div className="recipeContent" id={recipeID} class="hidden">
           <h3 className="recipeIngredients">Ingredients:</h3>

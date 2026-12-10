@@ -13,6 +13,7 @@ const router = (app) => {
 
     app.get("/logout", mid.requiresLogin, controllers.Account.logout);
     app.get("/browse", mid.requiresLogin, controllers.Account.browsePage);
+    app.get("/users/:username", mid.requiresLogin, controllers.Account.userPage);
     app.get("/maker", mid.requiresLogin, controllers.Recipe.makerPage);
     app.post("/maker", mid.requiresLogin, controllers.Recipe.makeRecipe);
     app.get("/", mid.requiresSecure, mid.requiresLogout, controllers.Account.loginPage);

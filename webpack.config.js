@@ -5,6 +5,7 @@ module.exports = {
         app: "./client/maker.jsx",
         login: "./client/login.jsx",
         browse: "./client/browse.jsx",
+        users: "./client/userpages.jsx",
     },
     module: {
         rules: [

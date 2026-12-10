@@ -1,0 +1,89 @@
+import { set } from "mongoose";
+
+const helper = require("./helper.js");
+const React = require("react");
+const { useState, useEffect } = React;
+const { createRoot } = require("react-dom/client");
+
+
+
+const RecipeList = (props) => {
+  const [recipes, setRecipes] = useState(props.recipes);
+
+  useEffect(() => {
+      const loadRecipeCount = async () => {
+        const results = await helper.sendPost(
+          "/getUserRecipes",
+          { username: props.username, counting: false },
+          "r",
+        );
+        // recipeCount = results.recipes.length;
+        setRecipes(results.recipes);
+      };
+      loadRecipeCount();
+    }, [props.reloadRecipes]);
+
+  if (recipes.length === 0) {
+    return (
+      <div className="recipeList">
+        <h3 className="emptyRecipe">No Recipes Yet!</h3>
+      </div>
+    );
+  }
+
+  const recipeNodes = recipes.map((recipe) => {
+    let recipeID = crypto.randomUUID();
+    let buttonID = crypto.randomUUID();
+    return (
+      <div key={recipe.id} className="recipe">
+        <div className="recipeLabel">
+          <img
+            src="../assets/img/profile.svg"
+            alt="recipe face"
+            className="recipeFace"
+          />
+          <h3 className="recipeName">{helper.fixSpecial(recipe.name)}</h3>
+          <h3 className="recipeCreator">Created By: {recipe.creator}</h3>
+          <button className="recipeDrop" type="button" id={buttonID} onClick={() => {helper.toggleDrop(recipeID, buttonID, true)}}><img src="../assets/img/dropdown.svg"></img></button>
+        </div>
+        <div className="recipeContent" id={recipeID} class="hidden">
+          <h3 className="recipeIngredients">Ingredients:</h3>
+          <ul>
+            {recipe.ingredients.map((ing) => (
+              <li>{helper.fixSpecial(ing)}</li>
+            ))}
+          </ul>
+          <h3 className="recipeInstructions">Instructions:</h3>
+          <ul>
+            {recipe.instructions.map((rux) => (
+              <li>{helper.fixSpecial(rux)}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    );
+  });
+
+  return <div className="recipeList">{recipeNodes}</div>;
+};
+
+const App = () => {
+  const [reloadRecipes, setReloadRecipes] = useState(false);
+  const _ACCOUNT = document.getElementById("app").dataset.slug;
+  console.log(_ACCOUNT);
+
+  return (
+    <div id="homepage">
+      <div id="recipes">
+        <RecipeList recipes={[]} reloadRecipes={reloadRecipes} username={_ACCOUNT}/>
+      </div>
+    </div>
+  );
+};
+
+const init = () => {
+  const root = createRoot(document.getElementById("app"));
+  root.render(<App />);
+};
+
+window.onload = init;

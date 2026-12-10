@@ -10,6 +10,12 @@ const browsePage = (req,res) => {
     return res.render("browse");
 };
 
+const userPage = (req,res) => {
+    username = req.params.username;
+    console.log(username);
+    return res.render("users",{acct: req.params.username});
+};
+
 const logout = (req,res) => {
     req.session.destroy();
     return res.redirect("/");
@@ -80,5 +86,6 @@ module.exports = {
     logout,
     signup,
     browsePage,
+    userPage,
     getUsers,
 };

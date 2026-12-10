@@ -1,0 +1,25 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Somerecipes</title>
+  <link rel="shortcut icon" href="/assets/img/favicon.png"/>
+  <link rel="stylesheet" type="text/css" href="/assets/style.css"/>
+</head>
+<body>
+  <nav><a href="/login"><img id="logo" src="/assets/img/toque.svg" alt="face logo"/></a>
+    <div class="navlink"><a href="/logout">Log out</a></div>
+    <div class="navlink"><a href="/browse">Browse</a></div>
+  </nav>
+
+  <section id="app" data-slug = "{{acct}}">
+
+  </section>
+
+  <div id="recipeMessage" class='hidden'>
+    <img id="speech" src="/assets/img/speech.png" alt="speech box"/>
+    <h3><span id="errorMessage"></span></h3>
+    <img id="schef" src="assets/img/schef.png" alt="The Swedish Chef"/>
+  </div>
+  <script src="/assets/usersBundle.js"></script>
+</body>
+</html>
