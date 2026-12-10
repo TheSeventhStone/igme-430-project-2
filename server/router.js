@@ -3,6 +3,7 @@ const mid = require("./middleware");
 
 const router = (app) => {
     app.get("/getRecipes", mid.requiresLogin, controllers.Recipe.getRecipes);
+    app.post("/getUserRecipes", mid.requiresLogin, controllers.Recipe.getUserRecipes);
     app.get("/getUsers", mid.requiresLogin, controllers.Account.getUsers);
 
     app.get("/login", mid.requiresSecure, mid.requiresLogout, controllers.Account.loginPage);

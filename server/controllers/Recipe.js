@@ -20,6 +20,28 @@ const getRecipes = async (req,res) => {
     }
 };
 
+//gets recipes based on given creator, optional count only variation to minimize load
+const getUserRecipes = async (req,res) => {
+     try{
+        const query = {creator: req.body.username};
+        let docs;
+        if(req.body.counting === true){
+            docs = await Recipe.find(query).select("-_id fakequery").lean().exec();
+        }
+        else{
+            docs = await Recipe.find(query).select("name ingredients instructions creator").lean().exec();
+        }
+        
+
+        return res.json({recipes: docs});
+    }
+    catch (err){
+        console.log(err);
+        return res.status(500).json({error: "Error retrieving recipes!"}); 
+    }
+};
+
+
 const makeRecipe = async (req,res) => {
     if(!req.body.name || !req.body.ingredients || !req.body.instructions){
         return res.status(400).json({error: "All fields are required!"});
@@ -73,4 +95,5 @@ module.exports = {
     makerPage,
     makeRecipe,
     getRecipes,
+    getUserRecipes,
 };

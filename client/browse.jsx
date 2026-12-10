@@ -1,59 +1,87 @@
 const helper = require("./helper.js");
 const React = require("react");
-const {useState, useEffect} = React;
-const {createRoot} = require("react-dom/client");
+const { useState, useEffect } = React;
+const { createRoot } = require("react-dom/client");
+
+//recipeCount to be called inside the userNodes
+const UserRecipeCount = (props) => {
+  const [recipeCount, setCount] = useState(0);
+  useEffect(() => {
+    const loadRecipeCount = async () => {
+      const results = await helper.sendPost(
+        "/getUserRecipes",
+        { username: props.username, counting: true },
+        "r",
+      );
+      // recipeCount = results.recipes.length;
+      setCount(results.recipes.length);
+    };
+    loadRecipeCount();
+  },[recipeCount]);
+  if (recipeCount === 0) {
+    return <span>No recipes</span>;
+  }
+  if(recipeCount === 1){
+    return <span>1 recipe</span>;
+  }
+  return <span>{recipeCount} recipes</span>;
+};
 
 const UserList = (props) => {
-    const [users, setUsers] = useState(props.users);
+  const [users, setUsers] = useState(props.users);
 
-    useEffect(() => {
-        const loadUsersFromServer = async () => {
-            const response = await fetch("/getUsers");
-            const data = await response.json();
-            setUsers(data.users);
-        };
-        loadUsersFromServer();
-    }, [props.reloadUsers]);
+  useEffect(() => {
+    const loadUsersFromServer = async () => {
+      const response = await fetch("/getUsers");
+      const data = await response.json();
+      setUsers(data.users);
+    };
+    loadUsersFromServer();
+  }, [props.reloadUsers]);
 
-    if(users.length === 0){
-        return(
-            <div className="userList">
-                <h3 className="emptyUser">No Users Yet!</h3>
-            </div>
-        );
-    }
-
-    const userNodes = users.map(user => {
-        return(
-            <div key={user._id} className="user">
-                <img src="assets/img/profile.svg" alt="profile" className="recipeFace"/>
-                <h3 className="recipeName">{user.username}</h3>
-            </div>
-        );
-    });
-
-    return(
-        <div className="userList">
-            {userNodes}
-        </div>
+  if (users.length === 0) {
+    return (
+      <div className="userList">
+        <h3 className="emptyUser">No Users Yet!</h3>
+      </div>
     );
+  }
+
+  const userNodes = users.map((user) => {
+    return (
+      //gets user recipe count
+      <div key={user._id} className="user">
+        <img
+          src="assets/img/profile.svg"
+          alt="profile"
+          className="recipeFace"
+        />
+        <h3 className="recipeName">{user.username}</h3>
+        <h3 className="recipeCreator">
+          <UserRecipeCount username={user.username} />
+        </h3>
+      </div>
+    );
+  });
+
+  return <div className="userList">{userNodes}</div>;
 };
 
 const App = () => {
-    const [reloadUsers] = useState(false);
+  const [reloadUsers] = useState(false);
 
-    return(
-        <div>
-            <div id="users">
-                <UserList users={[]} reloadUsers={reloadUsers}/>
-            </div>
-        </div>
-    );
+  return (
+    <div>
+      <div id="users">
+        <UserList users={[]} reloadUsers={reloadUsers} />
+      </div>
+    </div>
+  );
 };
 
 const init = () => {
-    const root = createRoot(document.getElementById("app"));
-    root.render(<App/>);
+  const root = createRoot(document.getElementById("app"));
+  root.render(<App />);
 };
 
 window.onload = init;

@@ -31,7 +31,12 @@ const sendPost = async (url, data, handler) => {
   }
 
   if(handler){
-    handler(result);
+    if(handler === "r"){
+      return result;
+    }
+    else{
+      handler(result);
+    }
   }
 };
 
@@ -47,10 +52,26 @@ const fixSpecial = (text) => {
   return fixedText.body.textContent;
 }
 
+//handles dropdown buttons for recipes
+const toggleDrop = (id,button) => {
+  const down = "assets/img/dropdown.svg";
+  const up = "assets/img/dropup.svg";
+  document.getElementById(id).classList.toggle("hidden");
+  console.log(document.getElementById(button).querySelector("img").src);
+  if(document.getElementById(button).querySelector("img").getAttribute("src") === down){
+    document.getElementById(button).firstChild.src = up;
+  }
+  else{
+    document.getElementById(button).firstChild.src = down;
+  }
+
+}
+
 
 module.exports = {
     handleError,
     sendPost,
     hideError,
     fixSpecial,
+    toggleDrop,
 };

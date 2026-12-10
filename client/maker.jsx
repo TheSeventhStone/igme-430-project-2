@@ -83,6 +83,8 @@ const RecipeList = (props) => {
   }
 
   const recipeNodes = recipes.map((recipe) => {
+    let recipeID = crypto.randomUUID();
+    let buttonID = crypto.randomUUID();
     return (
       <div key={recipe.id} className="recipe">
         <div className="recipeLabel">
@@ -93,8 +95,9 @@ const RecipeList = (props) => {
           />
           <h3 className="recipeName">{helper.fixSpecial(recipe.name)}</h3>
           <h3 className="recipeCreator">Created By: {recipe.creator}</h3>
+          <button className="recipeDrop" type="button" id={buttonID} onClick={() => {helper.toggleDrop(recipeID, buttonID)}}><img src="assets/img/dropdown.svg"></img></button>
         </div>
-        <div className="recipeContent">
+        <div className="recipeContent" id={recipeID} class="hidden">
           <h3 className="recipeIngredients">Ingredients:</h3>
           <ul>
             {recipe.ingredients.map((ing) => (

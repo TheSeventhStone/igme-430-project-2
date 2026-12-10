@@ -282,6 +282,16 @@ h3.recipeAge {
     align-items: center;
 }
 
+.recipeDrop{
+    background: transparent;
+    border: none;
+    margin-left: 3rem;
+}
+
+.recipeDrop img {
+    width: 5rem;
+}
+
 #homepage{
     display: flex;
 }
@@ -301,3 +311,4 @@ h3.recipeAge {
     flex-flow: row;
     align-items: center;
 }
+
