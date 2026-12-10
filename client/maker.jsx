@@ -21,6 +21,7 @@ const handleRecipe = (e, onRecipeAdded) => {
   return false;
 };
 
+
 const RecipeForm = (props) => {
   return (
     <form
@@ -30,20 +31,21 @@ const RecipeForm = (props) => {
       action="/maker"
       method="POST"
       className="recipeForm"
+      
     >
       <label htmlFor="name">Name: </label>
       <input
         id="recipeName"
         type="text"
         name="name"
-        placeholder="Recipe Name"
+        placeholder="Recipe name"
       />
       <label htmlFor="ingredients">Ingredients: </label>
-      <input
+      <textarea
         id="recipeIngredients"
         type="text"
         name="ingredients"
-        placeholder="Recipe Ingredients (comma seperated)"
+        placeholder="Recipe ingredients"
       />
       <input className="makeRecipeSubmit" type="submit" value="Make Recipe" />
     </form>
@@ -103,7 +105,7 @@ const App = () => {
   const [reloadRecipes, setReloadRecipes] = useState(false);
 
   return (
-    <div>
+    <div id="homepage">
       <div id="makeRecipe">
         <RecipeForm triggerReload={() => setReloadRecipes(!reloadRecipes)} />
       </div>

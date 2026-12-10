@@ -1,9 +1,11 @@
 const models = require("../models");
+const { init } = require("../models/Recipe");
 const Recipe = models.Recipe;
 
 const makerPage = (req,res) => {
     res.render("app");
 };
+
 
 const getRecipes = async (req,res) => {
      try{
@@ -23,10 +25,10 @@ const makeRecipe = async (req,res) => {
         return res.status(400).json({error: "Both name and ingredients are required!"});
     }
 
-    let ing_rough = (req.body.ingredients.split(","));
+    let ing_rough = (req.body.ingredients.split("\n"));
     let ing = [];
     ing_rough.forEach(element => {
-        ing.push(element.trim());  
+        ing.push(properNoun(element.trim()));  
     });
     const recipeData = {
         name: req.body.name,
@@ -48,6 +50,12 @@ const makeRecipe = async (req,res) => {
     }
 };
 
+//helper function to put ingredient items into proper noun format
+const properNoun = (text) => {
+    let initial = text[0].toUpperCase();
+    let rest = text.slice(1);
+    return (initial + rest);
+}
 
 
 
