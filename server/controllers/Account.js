@@ -11,8 +11,6 @@ const browsePage = (req,res) => {
 };
 
 const userPage = (req,res) => {
-    username = req.params.username;
-    console.log(username);
     return res.render("users",{acct: req.params.username});
 };
 
