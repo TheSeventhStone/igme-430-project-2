@@ -14,6 +14,10 @@ const RecipeSchema = new mongoose.Schema({
         type: [String],
         required: true,
     },
+    instructions: {
+        type: [String],
+        required: true,
+    },
     owner: {
         type: mongoose.Schema.ObjectId,
         required: true,
@@ -33,6 +37,7 @@ const RecipeSchema = new mongoose.Schema({
 RecipeSchema.statics.toAPI = (doc) => ({
     name: doc.name,
     ingredients: doc.ingredients,
+    instructions: doc.instructions,
     creator: doc.creator,
 });
 

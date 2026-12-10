@@ -10,7 +10,7 @@ const makerPage = (req,res) => {
 const getRecipes = async (req,res) => {
      try{
         const query = {owner: req.session.account._id};
-        const docs = await Recipe.find(query).select("name ingredients creator").lean().exec();
+        const docs = await Recipe.find(query).select("name ingredients instructions creator").lean().exec();
 
         return res.json({recipes: docs});
     }
@@ -21,18 +21,28 @@ const getRecipes = async (req,res) => {
 };
 
 const makeRecipe = async (req,res) => {
-    if(!req.body.name || !req.body.ingredients){
-        return res.status(400).json({error: "Both name and ingredients are required!"});
+    if(!req.body.name || !req.body.ingredients || !req.body.instructions){
+        return res.status(400).json({error: "All fields are required!"});
     }
 
+    //adds ingredients
     let ing_rough = (req.body.ingredients.split("\n"));
     let ing = [];
     ing_rough.forEach(element => {
         ing.push(properNoun(element.trim()));  
     });
+
+    //adds instructions
+    let rux_rough = (req.body.instructions.split("\n"));
+    let rux = [];
+    rux_rough.forEach(element => {
+        rux.push(properNoun(element.trim()));  
+    });
+
     const recipeData = {
         name: req.body.name,
         ingredients: ing,
+        instructions: rux,
         owner: req.session.account._id,
         creator: req.session.account.username,
     };
@@ -40,7 +50,7 @@ const makeRecipe = async (req,res) => {
     try{
         const newRecipe = new Recipe(recipeData);
         await newRecipe.save();
-        return res.status(201).json({name: newRecipe.name, ingredients: newRecipe.ingredients, creator: newRecipe.creator});
+        return res.status(201).json({name: newRecipe.name, ingredients: newRecipe.ingredients, instructions: newRecipe.instructions, creator: newRecipe.creator});
     }
     catch (err){
         if(err.code === 11000){

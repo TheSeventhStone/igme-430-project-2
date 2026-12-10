@@ -66,7 +66,6 @@ const signup = async (req,res) => {
 const getUsers = async (req,res) => {
      try{
         const docs = await Account.find().select("username _id").lean().exec();
-
         return res.json({users: docs});
     }
     catch (err){

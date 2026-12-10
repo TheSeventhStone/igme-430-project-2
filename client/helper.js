@@ -39,8 +39,18 @@ const hideError = () => {
     document.getElementById("recipeMessage").classList.add("hidden");
 };
 
+//handles special characters in text inputs, restores to text AFTER the processing for safety purposes
+const fixSpecial = (text) => {
+  const dom = new DOMParser();
+  const fixedText = dom.parseFromString(text, "text/html");
+  console.log(fixedText.body.textContent);
+  return fixedText.body.textContent;
+}
+
+
 module.exports = {
     handleError,
     sendPost,
     hideError,
+    fixSpecial,
 };

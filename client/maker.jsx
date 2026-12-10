@@ -11,16 +11,20 @@ const handleRecipe = (e, onRecipeAdded) => {
 
   const name = e.target.querySelector("#recipeName").value;
   const ingredients = e.target.querySelector("#recipeIngredients").value;
+  const instructions = e.target.querySelector("#recipeInstructions").value;
 
-  if (!name || !ingredients) {
+  if (!name || !ingredients || !instructions) {
     helper.handleError("All fields are required!");
     return false;
   }
 
-  helper.sendPost(e.target.action, { name, ingredients }, onRecipeAdded);
+  helper.sendPost(
+    e.target.action,
+    { name, ingredients, instructions },
+    onRecipeAdded,
+  );
   return false;
 };
-
 
 const RecipeForm = (props) => {
   return (
@@ -31,7 +35,6 @@ const RecipeForm = (props) => {
       action="/maker"
       method="POST"
       className="recipeForm"
-      
     >
       <label htmlFor="name">Name: </label>
       <input
@@ -46,6 +49,13 @@ const RecipeForm = (props) => {
         type="text"
         name="ingredients"
         placeholder="Recipe ingredients"
+      />
+      <label htmlFor="instructions">Instructions: </label>
+      <textarea
+        id="recipeInstructions"
+        type="text"
+        name="instructions"
+        placeholder="Recipe instructions"
       />
       <input className="makeRecipeSubmit" type="submit" value="Make Recipe" />
     </form>
@@ -81,16 +91,20 @@ const RecipeList = (props) => {
             alt="recipe face"
             className="recipeFace"
           />
-          <h3 className="recipeName">
-            {recipe.name.replaceAll(/&#x27;/g, "'")}
-          </h3>
+          <h3 className="recipeName">{helper.fixSpecial(recipe.name)}</h3>
           <h3 className="recipeCreator">Created By: {recipe.creator}</h3>
         </div>
         <div className="recipeContent">
           <h3 className="recipeIngredients">Ingredients:</h3>
           <ul>
             {recipe.ingredients.map((ing) => (
-              <li>{ing.replaceAll(/&#x27;/g, "'")}</li>
+              <li>{helper.fixSpecial(ing)}</li>
+            ))}
+          </ul>
+          <h3 className="recipeInstructions">Instructions:</h3>
+          <ul>
+            {recipe.instructions.map((rux) => (
+              <li>{helper.fixSpecial(rux)}</li>
             ))}
           </ul>
         </div>

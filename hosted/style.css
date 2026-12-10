@@ -227,12 +227,6 @@ nav:nth-child(1) {
     flex-flow: column;
 }
 
-.recipe:hover {
-    transition: border-color 0.2s ease-out;
-    border-color: rgba(255,255,255, 0.8);
-    transition: background-color 2.6s ease-out;
-    background-color: #fbc113;
-}
 
 img.recipeFace {
     margin-left: 25px;
@@ -290,4 +284,20 @@ h3.recipeAge {
 
 #homepage{
     display: flex;
+}
+
+.user {
+    width: 40rem;
+    margin: 0 auto;
+    margin-top: 2px;
+    margin-bottom: 2px;
+    border: 2px solid var(--primary-accent);
+    border-radius: 4px;
+    background-color: var(--primary-accent);
+    padding: 10px;
+    min-height:60px;
+    overflow: hidden;
+    display: flex;
+    flex-flow: row;
+    align-items: center;
 }
