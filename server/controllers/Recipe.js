@@ -1,5 +1,4 @@
 const models = require("../models");
-const { init } = require("../models/Recipe");
 const Recipe = models.Recipe;
 
 const makerPage = (req,res) => {
