@@ -26,8 +26,8 @@ const UserList = (props) => {
     const userNodes = users.map(user => {
         return(
             <div key={user._id} className="user">
-                <img src="assets/img/domoface.jpeg" alt="domo face" className="domoFace"/>
-                <h3 className="domoName">{user.username}</h3>
+                <img src="assets/img/profile.svg" alt="profile" className="recipeFace"/>
+                <h3 className="recipeName">{user.username}</h3>
             </div>
         );
     });

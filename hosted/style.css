@@ -1,3 +1,8 @@
+@font-face {
+    font-family: "Jost";
+    src: url(./fonts/Jost-VariableFont_wght.ttf);
+}
+
 :root{
     --primary-accent: #df8a28;
 }
@@ -8,6 +13,7 @@ html, body {
     margin: 0;
     padding: 0;
     overflow-x: hidden;
+    font-family: "Jost";
 }
 
 #logo {
@@ -161,8 +167,7 @@ nav:nth-child(1) {
     height: 650px;
     position: absolute;
     z-index: 200;
-    right: 0px;
-    overflow: hidden;
+    right: 90px;
 }
 
 #recipeMessage h3 {
@@ -173,7 +178,7 @@ nav:nth-child(1) {
 }
 
 #speech {
-    height: 120px;
+    height: 200px;
     width: 250px;
     z-index:300;
 }
@@ -185,15 +190,15 @@ nav:nth-child(1) {
     font-style: italic;
 }
 
-#recipe {
+#schef {
     z-index: 225;
     margin-top: -20px;
     margin-left: 135px;
     height: 450px;
     width: 300px;
-    -ms-transform: rotate(330deg);
-    -webkit-transform: rotate(330deg); 
-    transform: rotate(330deg);
+    -ms-transform: rotate(315deg);
+    -webkit-transform: rotate(315deg); 
+    transform: rotate(315deg);
 }
 
 #recipes {
@@ -216,6 +221,8 @@ nav:nth-child(1) {
     padding: 10px;
     min-height:60px;
     overflow: hidden;
+    display: flex;
+    flex-flow: column;
 }
 
 .recipe:hover {
@@ -228,8 +235,8 @@ nav:nth-child(1) {
 img.recipeFace {
     margin-left: 25px;
     margin-right: 10px;
-    height: 50px;
-    width: 50px;
+    height: 60px;
+    width: 60x;
     border-radius: 4px;
     margin-top:10px;
     float:left;
@@ -244,11 +251,11 @@ h3.emptyRecipe {
 }
 
 h3.recipeName {
-    float:left;
     width: 200px;
     font-weight: bold;
-    padding-left: 65px;
-    font-size: 1.5em;
+    padding-left: 52px;
+    font-size: 2.2em;
+    color: white;
 }
 
 h3.recipeAge {
@@ -266,4 +273,15 @@ h3.recipeAge {
 
 .recipe:last-child {
     margin-bottom:10px;
+}
+
+
+.recipeCreator{
+    color: #ffc266;
+}
+
+.recipeLabel{
+    display: flex;
+    flex-flow: row;
+    align-items: center;
 }
