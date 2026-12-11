@@ -69,15 +69,33 @@ const toggleDrop = (id, button, isUsers) => {
     } else {
       document.getElementById(button).firstChild.src = down;
     }
+  } else {
+    if (
+      document
+        .getElementById(button)
+        .querySelector("img")
+        .getAttribute("src") === `../${down}`
+    ) {
+      document.getElementById(button).firstChild.src = `../${up}`;
+    } else {
+      document.getElementById(button).firstChild.src = `../${down}`;
+    }
   }
-  else{
-    if(document.getElementById(button).querySelector("img").getAttribute("src") === `../${down}`){
-    document.getElementById(button).firstChild.src = `../${up}`;
+};
+
+//handles like button for recipes
+const toggleLike = (button) => {
+  const icons = document.getElementById(button).firstChild.children;
+  const count = document.getElementById(button).lastChild;
+  //if post is in the unliked state
+  if(icons[0].classList.contains("hidden")){
+    count.innerHTML = (parseInt(count.innerHTML)+1).toString();
   }
-  else{
-    document.getElementById(button).firstChild.src = `../${down}`;
+  else if(icons[1].classList.contains("hidden")){
+    count.innerHTML = (parseInt(count.innerHTML)-1).toString();
   }
-  }
+  icons[0].classList.toggle("hidden");
+  icons[1].classList.toggle("hidden");
 };
 
 module.exports = {
@@ -86,4 +104,5 @@ module.exports = {
   hideError,
   fixSpecial,
   toggleDrop,
+  toggleLike,
 };

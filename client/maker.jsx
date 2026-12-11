@@ -1,4 +1,5 @@
 import { set } from "mongoose";
+import _ from "underscore";
 
 const helper = require("./helper.js");
 const React = require("react");
@@ -64,6 +65,8 @@ const RecipeForm = (props) => {
 
 const RecipeList = (props) => {
   const [recipes, setRecipes] = useState(props.recipes);
+  //likes
+  const [userData, setUserData] = useState([]);
 
   useEffect(() => {
     const loadRecipesFromServer = async () => {
@@ -72,6 +75,12 @@ const RecipeList = (props) => {
       setRecipes(data.recipes);
     };
     loadRecipesFromServer();
+    const loadLikedPosts = async () => {
+    const response = await fetch("/getUserData");
+    const data = await response.json();
+    setUserData(data.userData[0].likedPosts);
+    };
+   loadLikedPosts();
   }, [props.reloadRecipes]);
 
   if (recipes.length === 0) {
@@ -85,6 +94,10 @@ const RecipeList = (props) => {
   const recipeNodes = recipes.map((recipe) => {
     let recipeID = crypto.randomUUID();
     let buttonID = crypto.randomUUID();
+    let likeID = crypto.randomUUID();
+    let _id = recipe._id;
+    let isLiked = userData.some((post) => post === _id);
+    console.log(isLiked);
     return (
       <div key={recipe.id} className="recipe">
         <div className="recipeLabel">
@@ -95,8 +108,29 @@ const RecipeList = (props) => {
           />
           <h3 className="recipeName">{helper.fixSpecial(recipe.name)}</h3>
           <h3 className="recipeCreator">Created By: {recipe.creator}</h3>
-          <button className="recipeDrop" type="button" id={buttonID} onClick={() => {helper.toggleDrop(recipeID, buttonID, false)}}><img src="assets/img/dropdown.svg"></img></button>
-          <div className="likeButton"><button  type="button">{"\u2661"}</button></div>
+          <button
+            className="recipeDrop"
+            type="button"
+            id={buttonID}
+            onClick={() => {
+              helper.toggleDrop(recipeID, buttonID, false);
+            }}
+          >
+            <img src="assets/img/dropdown.svg"></img>
+          </button>
+          <div className="likeButton" id={likeID}>
+            <button
+              type="button"
+              onClick={() => {
+                helper.sendPost("/like", { _id });
+                helper.toggleLike(likeID);
+              }}
+            >
+              <span className={(!isLiked) && "hidden"}>{String.fromCodePoint(0x2665)}</span>
+              <span className={isLiked && "hidden"}>{String.fromCodePoint(0x2661)}</span>
+            </button>
+            <span>{recipe.likeCount}</span>
+          </div>
         </div>
         <div className="recipeContent" id={recipeID} class="hidden">
           <h3 className="recipeIngredients">Ingredients:</h3>
@@ -117,6 +151,11 @@ const RecipeList = (props) => {
   });
 
   return <div className="recipeList">{recipeNodes}</div>;
+};
+
+//likeButton element for recipeNodes
+const LikeButton = (props) =>{
+  const [likeCount, setLikeCount] = useState(props.likeCount);
 };
 
 const App = () => {

@@ -5,6 +5,7 @@ const router = (app) => {
     app.get("/getRecipes", mid.requiresLogin, controllers.Recipe.getRecipes);
     app.post("/getUserRecipes", mid.requiresLogin, controllers.Recipe.getUserRecipes);
     app.get("/getUsers", mid.requiresLogin, controllers.Account.getUsers);
+    app.get("/getUserData", mid.requiresLogin, controllers.Account.getUserData);
 
     app.get("/login", mid.requiresSecure, mid.requiresLogout, controllers.Account.loginPage);
     app.post("/login", mid.requiresSecure, mid.requiresLogout, controllers.Account.login);
@@ -14,6 +15,7 @@ const router = (app) => {
     app.get("/logout", mid.requiresLogin, controllers.Account.logout);
     app.get("/browse", mid.requiresLogin, controllers.Account.browsePage);
     app.get("/users/:username", mid.requiresLogin, controllers.Account.userPage);
+    app.post("/like", mid.requiresLogin, controllers.Account.likePost);
     app.get("/maker", mid.requiresLogin, controllers.Recipe.makerPage);
     app.post("/maker", mid.requiresLogin, controllers.Recipe.makeRecipe);
     app.get("/", mid.requiresSecure, mid.requiresLogout, controllers.Account.loginPage);
