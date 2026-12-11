@@ -69,28 +69,31 @@ const signup = async (req, res) => {
 
 const getUsers = async (req, res) => {
   try {
-      const docs = await Account.find().select("username _id").lean().exec();
-      return res.json({ users: docs });
-    } catch (err) {
-      console.log(err);
-      return res.status(500).json({ error: "Error retrieving users!" });
-    }
+    const docs = await Account.find().select("username _id").lean().exec();
+    return res.json({ users: docs });
+  } catch (err) {
+    console.log(err);
+    return res.status(500).json({ error: "Error retrieving users!" });
+  }
 };
 
 //handles retreival of likedPosts array for JSX templates
-const getUserData = async(req,res) => {
-   const query = {_id: req.session.account._id};
-    try {
-      const docs = await Account.find(query).select("likedPosts savedPosts").lean().exec();
-      return res.json({ userData: docs });
-    } catch (err) {
-      console.log(err);
-      return res.status(500).json({ error: "Error retrieving user data!" });
-    }
+const getUserData = async (req, res) => {
+  const query = { _id: req.session.account._id };
+  try {
+    const docs = await Account.find(query)
+      .select("likedPosts savedPosts")
+      .lean()
+      .exec();
+    return res.json({ userData: docs });
+  } catch (err) {
+    console.log(err);
+    return res.status(500).json({ error: "Error retrieving user data!" });
+  }
 };
 //handles liking/unliking of posts on both account and post's ends
 const likePost = async (req, res) => {
-  const {_id } = req.body;
+  const { _id } = req.body;
   const query = { _id: req.session.account._id };
   let docs;
   try {
@@ -135,6 +138,39 @@ const likePost = async (req, res) => {
     }
   }
 };
+//handles saving of posts on account end only - no mutation of post
+const savePost = async (req, res) => {
+  const { _id } = req.body;
+  const query = { _id: req.session.account._id };
+  let docs;
+  try {
+    docs = await Account.find(query).select("savedPosts _id").lean().exec();
+  } catch (err) {
+    console.log(err);
+    return res.status(500).json({ error: "Error retrieving users!" });
+  }
+  const posts = docs[0].savedPosts;
+  //check for same ID value in without literal
+  if (!posts.some((post) => post._id.toString() === _id)) {
+    //update the active user's likedPosts
+    try {
+      await Account.updateOne(query, { $addToSet: { savedPosts: _id } });
+    } catch (err) {
+      console.log(err);
+      return res.status(500).json({ error: "Error updating users!" });
+    }
+  }
+  //dislike condition
+  else {
+    //update the active user's likedPosts
+    try {
+      await Account.updateOne(query, { $pull: { savedPosts: _id } });
+    } catch (err) {
+      console.log(err);
+      return res.status(500).json({ error: "Error updating users!" });
+    }
+  }
+};
 
 module.exports = {
   loginPage,
@@ -146,4 +182,5 @@ module.exports = {
   getUsers,
   getUserData,
   likePost,
+  savePost,
 };

@@ -343,4 +343,9 @@ h3.recipeAge {
     margin-left:1rem;
     border-radius:0.5rem;
 }
+.saveButton span {
+    color:white;
+    font-family: "Jost";
+    font-size: 1.3rem;
+}
 

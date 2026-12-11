@@ -87,8 +87,11 @@ const RecipeList = (props) => {
             </button>
             <span>{recipe.likeCount}</span>
           </div>
-          <div className="saveButton" id={saveID}>
+          <div className="saveButton" id={saveID} onClick={() => {
+            helper.sendPost("/save", { _id });
+          }}>
             <button type="button" className={isSaved && "hidden"}>Save</button>
+            <span className={!isSaved && "hidden"}>Saved!</span>
           </div>
         </div>
         <div className="recipeContent" id={recipeID} class="hidden">
