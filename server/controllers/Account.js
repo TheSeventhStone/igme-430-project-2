@@ -81,8 +81,7 @@ const getUsers = async (req, res) => {
 const getUserData = async(req,res) => {
    const query = {_id: req.session.account._id};
     try {
-      const docs = await Account.find(query).select("likedPosts").lean().exec();
-      console.log(docs[0].likedPosts.toString());
+      const docs = await Account.find(query).select("likedPosts savedPosts").lean().exec();
       return res.json({ userData: docs });
     } catch (err) {
       console.log(err);

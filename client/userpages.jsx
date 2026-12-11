@@ -8,7 +8,7 @@ const { createRoot } = require("react-dom/client");
 const RecipeList = (props) => {
   const [recipes, setRecipes] = useState(props.recipes);
   //likes
-  const [userData, setUserData] = useState([]);
+  const [userData, setUserData] = useState([[], []]);
 
   useEffect(() => {
     const loadRecipeCount = async () => {
@@ -24,7 +24,11 @@ const RecipeList = (props) => {
     const loadLikedPosts = async () => {
       const response = await fetch("/getUserData");
       const data = await response.json();
-      setUserData(data.userData[0].likedPosts);
+      const arrData = [
+        data.userData[0].likedPosts,
+        data.userData[0].savedPosts,
+      ];
+      setUserData(arrData);
     };
     loadLikedPosts();
   }, [props.reloadRecipes]);
@@ -41,11 +45,13 @@ const RecipeList = (props) => {
     let recipeID = crypto.randomUUID();
     let buttonID = crypto.randomUUID();
     let likeID = crypto.randomUUID();
+    let saveID = crypto.randomUUID();
     let _id = recipe._id;
-    let isLiked = userData.some((post) => post === _id);
-    console.log(isLiked);
+    let isLiked = userData[0].some((post) => post === _id);
+    console.log(JSON.stringify(userData[1]));
+    let isSaved = userData[1].some((post) => post === _id);
     return (
-      <div key={recipe.id} className="recipe">
+      <div key={recipe.id} className={isSaved?"recipe":"recipe recipe-expanded"}>
         <div className="recipeLabel">
           <img
             src="../assets/img/profile.svg"
@@ -80,6 +86,9 @@ const RecipeList = (props) => {
               </span>
             </button>
             <span>{recipe.likeCount}</span>
+          </div>
+          <div className="saveButton" id={saveID}>
+            <button type="button" className={isSaved && "hidden"}>Save</button>
           </div>
         </div>
         <div className="recipeContent" id={recipeID} class="hidden">

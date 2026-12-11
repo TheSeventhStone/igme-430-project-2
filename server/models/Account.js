@@ -37,6 +37,11 @@ const AccountSchema = new mongoose.Schema({
     type: [mongoose.Schema.ObjectId],
     default: [],
   },
+  savedPosts: {
+    type: [mongoose.Schema.ObjectId],
+    ref: "Recipe",
+    default: [],
+  },
   createdDate: {
     type: Date,
     default: Date.now,
