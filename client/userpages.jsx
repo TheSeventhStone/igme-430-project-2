@@ -51,13 +51,13 @@ const RecipeList = (props) => {
     let saveID = crypto.randomUUID();
     let _id = recipe._id;
     let isLiked = userData[0].some((post) => post === _id);
-    console.log(userData[1]);
-    console.log(userData[1][0]);
-    // let isfakeSaved =  userData[0].some((post) => post === _id);
+    let isSelfMade = false;
     let isSaved = false;
     userData[1].forEach((e) => {if(e._id === _id){isSaved = true;}});
+    //protection from saving logged in user recipes to avoid complications
+    userData[1].forEach((e) => {if(e.creator === recipe.creator){isSelfMade = true;}});
     return (
-      <div key={recipe.id} className={isSaved?"recipe":"recipe recipe-expanded"}>
+      <div key={recipe.id} className={(isSaved|| isSelfMade)?"recipe":"recipe recipe-expanded"}>
         <div className="recipeLabel">
           <img
             src="../assets/img/profile.svg"
@@ -96,8 +96,8 @@ const RecipeList = (props) => {
           <div className="saveButton" id={saveID} onClick={() => {
             helper.sendPost("/save", { _id });
           }}>
-            <button type="button" className={isSaved && "hidden"}>Save</button>
-            <span className={!isSaved && "hidden"}>Saved!</span>
+            <button type="button" className={(isSaved || isSelfMade) && "hidden"}>Save</button>
+            <span className={(!isSaved || isSelfMade) && "hidden"}>Saved!</span>
           </div>
         </div>
         <div className="recipeContent" id={recipeID} class="hidden">

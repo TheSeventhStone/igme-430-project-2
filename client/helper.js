@@ -47,7 +47,6 @@ const hideError = () => {
 const fixSpecial = (text) => {
   const dom = new DOMParser();
   const fixedText = dom.parseFromString(text, "text/html");
-  console.log(fixedText.body.textContent);
   return fixedText.body.textContent;
 };
 

@@ -163,7 +163,7 @@ const savePost = async (req, res) => {
     return res.status(500).json({ error: "Error retrieving users!" });
   }
   const posts = docs[0].savedPosts;
-  //check for same ID value in without literal
+  //check for same ID value in without literal, and if user made the post
   if (!posts.some((post) => post._id.toString() === _id)) {
     //update the active user's likedPosts
     try {
