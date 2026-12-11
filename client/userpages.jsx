@@ -5,23 +5,29 @@ const React = require("react");
 const { useState, useEffect } = React;
 const { createRoot } = require("react-dom/client");
 
-
-
 const RecipeList = (props) => {
   const [recipes, setRecipes] = useState(props.recipes);
+  //likes
+  const [userData, setUserData] = useState([]);
 
   useEffect(() => {
-      const loadRecipeCount = async () => {
-        const results = await helper.sendPost(
-          "/getUserRecipes",
-          { username: props.username, counting: false },
-          "r",
-        );
-        // recipeCount = results.recipes.length;
-        setRecipes(results.recipes);
-      };
-      loadRecipeCount();
-    }, [props.reloadRecipes]);
+    const loadRecipeCount = async () => {
+      const results = await helper.sendPost(
+        "/getUserRecipes",
+        { username: props.username, counting: false },
+        "r",
+      );
+      // recipeCount = results.recipes.length;
+      setRecipes(results.recipes);
+    };
+    loadRecipeCount();
+    const loadLikedPosts = async () => {
+      const response = await fetch("/getUserData");
+      const data = await response.json();
+      setUserData(data.userData[0].likedPosts);
+    };
+    loadLikedPosts();
+  }, [props.reloadRecipes]);
 
   if (recipes.length === 0) {
     return (
@@ -34,6 +40,10 @@ const RecipeList = (props) => {
   const recipeNodes = recipes.map((recipe) => {
     let recipeID = crypto.randomUUID();
     let buttonID = crypto.randomUUID();
+    let likeID = crypto.randomUUID();
+    let _id = recipe._id;
+    let isLiked = userData.some((post) => post === _id);
+    console.log(isLiked);
     return (
       <div key={recipe.id} className="recipe">
         <div className="recipeLabel">
@@ -44,7 +54,33 @@ const RecipeList = (props) => {
           />
           <h3 className="recipeName">{helper.fixSpecial(recipe.name)}</h3>
           <h3 className="recipeCreator">Created By: {recipe.creator}</h3>
-          <button className="recipeDrop" type="button" id={buttonID} onClick={() => {helper.toggleDrop(recipeID, buttonID, true)}}><img src="../assets/img/dropdown.svg"></img></button>
+          <button
+            className="recipeDrop"
+            type="button"
+            id={buttonID}
+            onClick={() => {
+              helper.toggleDrop(recipeID, buttonID, true);
+            }}
+          >
+            <img src="../assets/img/dropdown.svg"></img>
+          </button>
+          <div className="likeButton" id={likeID}>
+            <button
+              type="button"
+              onClick={() => {
+                helper.sendPost("/like", { _id });
+                helper.toggleLike(likeID);
+              }}
+            >
+              <span className={!isLiked && "hidden"}>
+                {String.fromCodePoint(0x2665)}
+              </span>
+              <span className={isLiked && "hidden"}>
+                {String.fromCodePoint(0x2661)}
+              </span>
+            </button>
+            <span>{recipe.likeCount}</span>
+          </div>
         </div>
         <div className="recipeContent" id={recipeID} class="hidden">
           <h3 className="recipeIngredients">Ingredients:</h3>
@@ -75,7 +111,11 @@ const App = () => {
   return (
     <div id="homepage">
       <div id="recipes">
-        <RecipeList recipes={[]} reloadRecipes={reloadRecipes} username={_ACCOUNT}/>
+        <RecipeList
+          recipes={[]}
+          reloadRecipes={reloadRecipes}
+          username={_ACCOUNT}
+        />
       </div>
     </div>
   );
