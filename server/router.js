@@ -6,6 +6,7 @@ const router = (app) => {
     app.post("/getUserRecipes", mid.requiresLogin, controllers.Recipe.getUserRecipes);
     app.get("/getUsers", mid.requiresLogin, controllers.Account.getUsers);
     app.get("/getUserData", mid.requiresLogin, controllers.Account.getUserData);
+    app.get("/getSavedData",mid.requiresLogin,controllers.Account.getSavedData);
 
     app.get("/login", mid.requiresSecure, mid.requiresLogout, controllers.Account.loginPage);
     app.post("/login", mid.requiresSecure, mid.requiresLogout, controllers.Account.login);

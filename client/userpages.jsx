@@ -1,4 +1,5 @@
 import { set } from "mongoose";
+import { schema } from "../server/models/Recipe.js";
 
 const helper = require("./helper.js");
 const React = require("react");
@@ -8,7 +9,7 @@ const { createRoot } = require("react-dom/client");
 const RecipeList = (props) => {
   const [recipes, setRecipes] = useState(props.recipes);
   //likes
-  const [userData, setUserData] = useState([[], []]);
+  const [userData, setUserData] = useState([[], [{}]]);
 
   useEffect(() => {
     const loadRecipeCount = async () => {
@@ -24,9 +25,11 @@ const RecipeList = (props) => {
     const loadLikedPosts = async () => {
       const response = await fetch("/getUserData");
       const data = await response.json();
+      const saveResponse = await fetch("/getSavedData");
+      const saveData = await saveResponse.json();
       const arrData = [
         data.userData[0].likedPosts,
-        data.userData[0].savedPosts,
+        saveData.userData[0].savedPosts,
       ];
       setUserData(arrData);
     };
@@ -48,8 +51,11 @@ const RecipeList = (props) => {
     let saveID = crypto.randomUUID();
     let _id = recipe._id;
     let isLiked = userData[0].some((post) => post === _id);
-    console.log(JSON.stringify(userData[1]));
-    let isSaved = userData[1].some((post) => post === _id);
+    console.log(userData[1]);
+    console.log(userData[1][0]);
+    // let isfakeSaved =  userData[0].some((post) => post === _id);
+    let isSaved = false;
+    userData[1].forEach((e) => {if(e._id === _id){isSaved = true;}});
     return (
       <div key={recipe.id} className={isSaved?"recipe":"recipe recipe-expanded"}>
         <div className="recipeLabel">

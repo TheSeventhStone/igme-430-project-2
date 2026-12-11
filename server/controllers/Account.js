@@ -91,6 +91,19 @@ const getUserData = async (req, res) => {
     return res.status(500).json({ error: "Error retrieving user data!" });
   }
 };
+
+//handles populated retreival of savedPosts for JSX templates
+const getSavedData = async (req, res) => {
+  const query = { _id: req.session.account._id };
+  try {
+    const docs = await Account.find(query).populate("savedPosts").select("savedPosts -_id").lean().exec();
+    console.log(docs);
+    return res.json({ userData: docs });
+  } catch (err) {
+    console.log(err);
+    return res.status(500).json({ error: "Error retrieving user data!" });
+  }
+};
 //handles liking/unliking of posts on both account and post's ends
 const likePost = async (req, res) => {
   const { _id } = req.body;
@@ -181,6 +194,7 @@ module.exports = {
   userPage,
   getUsers,
   getUserData,
+  getSavedData,
   likePost,
   savePost,
 };
