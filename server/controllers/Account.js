@@ -12,7 +12,7 @@ const browsePage = (req, res) => {
 };
 
 const userPage = (req, res) => {
-  return res.render("users", { acct: req.params.username });
+  return res.render("users", { acct: req.params.username, logged:req.session.account.username });
 };
 
 const logout = (req, res) => {

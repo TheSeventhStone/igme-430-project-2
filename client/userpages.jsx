@@ -51,13 +51,21 @@ const RecipeList = (props) => {
     let saveID = crypto.randomUUID();
     let _id = recipe._id;
     let isLiked = userData[0].some((post) => post === _id);
-    let isSelfMade = false;
-    let isSaved = false;
-    userData[1].forEach((e) => {if(e._id === _id){isSaved = true;}});
     //protection from saving logged in user recipes to avoid complications
-    userData[1].forEach((e) => {if(e.creator === recipe.creator){isSelfMade = true;}});
+    let isSelfMade = recipe.creator === props.current;
+    let isSaved = false;
+    userData[1].forEach((e) => {
+      if (e._id === _id) {
+        isSaved = true;
+      }
+    });
+    console.log(userData[1][0]);
+    console.log(isSelfMade);
     return (
-      <div key={recipe.id} className={(isSaved|| isSelfMade)?"recipe":"recipe recipe-expanded"}>
+      <div
+        key={recipe.id}
+        className={isSaved || isSelfMade ? "recipe" : "recipe recipe-expanded"}
+      >
         <div className="recipeLabel">
           <img
             src="../assets/img/profile.svg"
@@ -93,10 +101,19 @@ const RecipeList = (props) => {
             </button>
             <span>{recipe.likeCount}</span>
           </div>
-          <div className="saveButton" id={saveID} onClick={() => {
-            helper.sendPost("/save", { _id });
-          }}>
-            <button type="button" className={(isSaved || isSelfMade) && "hidden"}>Save</button>
+          <div
+            className="saveButton"
+            id={saveID}
+            onClick={() => {
+              helper.sendPost("/save", { _id });
+            }}
+          >
+            <button
+              type="button"
+              className={(isSaved || isSelfMade) && "hidden"}
+            >
+              Save
+            </button>
             <span className={(!isSaved || isSelfMade) && "hidden"}>Saved!</span>
           </div>
         </div>
@@ -124,6 +141,7 @@ const RecipeList = (props) => {
 const App = () => {
   const [reloadRecipes, setReloadRecipes] = useState(false);
   const _ACCOUNT = document.getElementById("app").dataset.slug;
+  const _CURRENT = document.getElementById("app").dataset.current;
   console.log(_ACCOUNT);
 
   return (
@@ -133,6 +151,7 @@ const App = () => {
           recipes={[]}
           reloadRecipes={reloadRecipes}
           username={_ACCOUNT}
+          current={_CURRENT}
         />
       </div>
     </div>
