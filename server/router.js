@@ -12,6 +12,7 @@ const router = (app) => {
     app.post("/login", mid.requiresSecure, mid.requiresLogout, controllers.Account.login);
 
     app.post("/signup", mid.requiresSecure, mid.requiresLogout, controllers.Account.signup);
+    app.post("/newpass", mid.requiresSecure, mid.requiresLogout, controllers.Account.newpass);
 
     app.get("/logout", mid.requiresLogin, controllers.Account.logout);
     app.get("/browse", mid.requiresLogin, controllers.Account.browsePage);

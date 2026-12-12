@@ -12,7 +12,10 @@ const browsePage = (req, res) => {
 };
 
 const userPage = (req, res) => {
-  return res.render("users", { acct: req.params.username, logged:req.session.account.username });
+  return res.render("users", {
+    acct: req.params.username,
+    logged: req.session.account.username,
+  });
 };
 
 const logout = (req, res) => {
@@ -67,6 +70,31 @@ const signup = async (req, res) => {
   }
 };
 
+//checks for existing username, updates password, then redirects to login
+const newpass = async (req, res) => {
+  const username = `${req.body.username}`;
+  const pass = `${req.body.pass}`;
+  const pass2 = `${req.body.pass2}`;
+
+  if (!username || !pass || !pass2) {
+    return res.status(400).json({ error: "All fields are required!" });
+  }
+
+  if (pass !== pass2) {
+    return res.status(400).json({ error: "Passwords do not match!" });
+  }
+
+  try {
+    const hash = await Account.generateHash(pass);
+    //retreives and updates old account password to newly hashed password
+    await Account.updateOne({username: username}, {$set: {password: hash}});
+    return res.json({ redirect: "/login" });
+  } catch (err) {
+    console.log(err);
+    return res.status(500).json({ error: "An error occured!" });
+  }
+};
+
 const getUsers = async (req, res) => {
   try {
     const docs = await Account.find().select("username _id").lean().exec();
@@ -96,7 +124,11 @@ const getUserData = async (req, res) => {
 const getSavedData = async (req, res) => {
   const query = { _id: req.session.account._id };
   try {
-    const docs = await Account.find(query).populate("savedPosts").select("savedPosts -_id").lean().exec();
+    const docs = await Account.find(query)
+      .populate("savedPosts")
+      .select("savedPosts -_id")
+      .lean()
+      .exec();
     console.log(docs);
     return res.json({ userData: docs });
   } catch (err) {
@@ -190,6 +222,7 @@ module.exports = {
   login,
   logout,
   signup,
+  newpass,
   browsePage,
   userPage,
   getUsers,
