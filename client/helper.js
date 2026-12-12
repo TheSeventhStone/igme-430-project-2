@@ -87,14 +87,29 @@ const toggleLike = (button) => {
   const icons = document.getElementById(button).firstChild.children;
   const count = document.getElementById(button).lastChild;
   //if post is in the unliked state
-  if(icons[0].classList.contains("hidden")){
-    count.innerHTML = (parseInt(count.innerHTML)+1).toString();
-  }
-  else if(icons[1].classList.contains("hidden")){
-    count.innerHTML = (parseInt(count.innerHTML)-1).toString();
+  if (icons[0].classList.contains("hidden")) {
+    count.innerHTML = (parseInt(count.innerHTML) + 1).toString();
+  } else if (icons[1].classList.contains("hidden")) {
+    count.innerHTML = (parseInt(count.innerHTML) - 1).toString();
   }
   icons[0].classList.toggle("hidden");
   icons[1].classList.toggle("hidden");
+};
+
+//handles saved button for recipes
+const toggleSave = (button, atHome) => {
+  const save = "Save";
+  const del = "Remove";
+  const ref = document.getElementById(button).firstChild;
+  //checks to see if user is homepage
+  if (atHome) {
+  } else {
+    if (ref.innerHTML === save) {
+      ref.innerHTML = del;
+    } else {
+      ref.innerHTML = save;
+    }
+  }
 };
 
 module.exports = {
@@ -104,4 +119,5 @@ module.exports = {
   fixSpecial,
   toggleDrop,
   toggleLike,
+  toggleSave,
 };

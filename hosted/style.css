@@ -228,7 +228,7 @@ nav:nth-child(1) {
     flex-flow: column;
 }
 .recipe-expanded{
-    width:45rem;
+    width:50rem;
 }
 
 
@@ -342,10 +342,5 @@ h3.recipeAge {
     font-size: 2rem;
     margin-left:1rem;
     border-radius:0.5rem;
-}
-.saveButton span {
-    color:white;
-    font-family: "Jost";
-    font-size: 1.3rem;
 }
 

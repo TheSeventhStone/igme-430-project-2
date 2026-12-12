@@ -59,12 +59,11 @@ const RecipeList = (props) => {
         isSaved = true;
       }
     });
-    console.log(userData[1][0]);
     console.log(isSelfMade);
     return (
       <div
         key={recipe.id}
-        className={isSaved || isSelfMade ? "recipe" : "recipe recipe-expanded"}
+        className={isSelfMade ? "recipe" : "recipe recipe-expanded"}
       >
         <div className="recipeLabel">
           <img
@@ -101,20 +100,17 @@ const RecipeList = (props) => {
             </button>
             <span>{recipe.likeCount}</span>
           </div>
-          <div
-            className="saveButton"
-            id={saveID}
-            onClick={() => {
-              helper.sendPost("/save", { _id });
-            }}
-          >
+          <div className="saveButton" id={saveID}>
             <button
               type="button"
-              className={(isSaved || isSelfMade) && "hidden"}
+              className={isSelfMade && "hidden"}
+              onClick={() => {
+                helper.sendPost("/save", { _id });
+                helper.toggleSave(saveID, false);
+              }}
             >
-              Save
+              {isSaved ? "Remove" : "Save"}
             </button>
-            <span className={(!isSaved || isSelfMade) && "hidden"}>Saved!</span>
           </div>
         </div>
         <div className="recipeContent" id={recipeID} class="hidden">
