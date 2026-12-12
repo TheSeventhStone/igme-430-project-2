@@ -100,14 +100,17 @@ const toggleLike = (button) => {
 const toggleSave = (button, atHome) => {
   const save = "Save";
   const del = "Remove";
-  const ref = document.getElementById(button).firstChild;
-  //checks to see if user is homepage
+  const ref = document.getElementById(button);
+  //checks to see if user is homepage, hides recipe card
   if (atHome) {
+    const grandElem = ref.parentElement.parentElement;
+    grandElem.className = "";
+    grandElem.classList.add("hidden");
   } else {
-    if (ref.innerHTML === save) {
-      ref.innerHTML = del;
+    if (ref.firstChild.innerHTML === save) {
+      ref.firstChild.innerHTML = del;
     } else {
-      ref.innerHTML = save;
+      ref.firstChild.innerHTML = save;
     }
   }
 };

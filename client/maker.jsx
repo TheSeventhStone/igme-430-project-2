@@ -180,10 +180,11 @@ const SavedRecipeList = (props) => {
     let recipeID = crypto.randomUUID();
     let buttonID = crypto.randomUUID();
     let likeID = crypto.randomUUID();
+    let removeID = crypto.randomUUID();
     let _id = recipe._id;
     let isLiked = userData.some((post) => post._id === _id);
     return (
-      <div key={recipe.id} className="recipe">
+      <div key={recipe.id} className="recipe recipe-expanded">
         <div className="recipeLabel">
           <img
             src="assets/img/profile.svg"
@@ -218,6 +219,17 @@ const SavedRecipeList = (props) => {
               </span>
             </button>
             <span>{recipe.likeCount}</span>
+          </div>
+          <div className="saveButton" id={removeID}>
+            <button
+              type="button"
+              onClick={() => {
+                helper.sendPost("/save", { _id });
+                helper.toggleSave(removeID, true);
+              }}
+            >
+              Remove
+            </button>
           </div>
         </div>
         <div className="recipeContent" id={recipeID} class="hidden">
