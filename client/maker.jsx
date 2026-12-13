@@ -161,6 +161,7 @@ const SavedRecipeList = (props) => {
   //likes & saveData
   const [userData, setUserData] = useState([]);
   const [recipes, setRecipes] = useState(props.recipes);
+  const [hasPremium, setPremium] = useState(false);
 
   useEffect(() => {
     //no direct recipe loading, builds from userData
@@ -172,6 +173,7 @@ const SavedRecipeList = (props) => {
       setUserData(data.userData[0].likedPosts);
       //set recipes to be the savedData
       setRecipes(saveData.userData[0].savedPosts);
+      setPremium(data.userData[0].hasPremium);
     };
     loadLikedPosts();
   }, [props.reloadRecipes]);
@@ -250,8 +252,8 @@ const SavedRecipeList = (props) => {
       </div>
     );
   });
-
-  return <div className="recipeList">{recipeNodes}</div>;
+  //returns empty div if no premium
+  return <div className="recipeList">{hasPremium && recipeNodes}</div>;
 };
 
 //Premium toggle bit - has pitch, gussied up toque, and a toggle switch

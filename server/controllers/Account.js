@@ -222,7 +222,7 @@ const premiumUser = async(req,res) => {
   //updates user's premium bool
   const query = { _id: req.session.account._id };
   try{
-    await Account.updateOne(query, {$set: {hasPremium: {$not: {hasPremium}}}});
+    await Account.updateOne(query, [{$set: {hasPremium: {$not: "$hasPremium"}}}]);
   }
   catch(err){
     console.log(err);
