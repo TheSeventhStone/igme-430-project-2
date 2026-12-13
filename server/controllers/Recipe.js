@@ -24,8 +24,15 @@ const getUserRecipes = async (req, res) => {
   try {
     const query = { creator: req.body.username };
     let docs;
+    /*
+     if counting, removes the id so no properties return.
+     This makes counting easy and cuts down on data needed to handle.
+     I found out how to modify the select flags when looking up select mongoose, and going through the query page until I found a link to the helpers.
+     I then scrolled down to the select method and it mentioned the exclusion flag there.
+     LINK: https://mongoosejs.com/docs/api/query.html#Query.prototype.select()
+    */
     if (req.body.counting === true) {
-      docs = await Recipe.find(query).select("-_id fakequery").lean().exec();
+      docs = await Recipe.find(query).select("-_id").lean().exec();
     } else {
       docs = await Recipe.find(query)
         .select("name ingredients instructions likeCount creator _id")
@@ -64,20 +71,19 @@ const makeRecipe = async (req, res) => {
     ingredients: ing,
     instructions: rux,
     owner: req.session.account._id,
+    //tracked for proper crediting in-app
     creator: req.session.account.username,
   };
 
   try {
     const newRecipe = new Recipe(recipeData);
     await newRecipe.save();
-    return res
-      .status(201)
-      .json({
-        name: newRecipe.name,
-        ingredients: newRecipe.ingredients,
-        instructions: newRecipe.instructions,
-        creator: newRecipe.creator,
-      });
+    return res.status(201).json({
+      name: newRecipe.name,
+      ingredients: newRecipe.ingredients,
+      instructions: newRecipe.instructions,
+      creator: newRecipe.creator,
+    });
   } catch (err) {
     if (err.code === 11000) {
       return res.status(400).json({ error: "Recipe already exists!" });
