@@ -3,30 +3,6 @@ const React = require("react");
 const { useState, useEffect } = React;
 const { createRoot } = require("react-dom/client");
 
-//recipeCount to be called inside the userNodes
-const UserRecipeCount = (props) => {
-  const [recipeCount, setCount] = useState(0);
-  useEffect(() => {
-    const loadRecipeCount = async () => {
-      const results = await helper.sendPost(
-        "/getUserRecipes",
-        { username: props.username, counting: true },
-        "r",
-      );
-      // recipeCount = results.recipes.length;
-      setCount(results.recipes.length);
-    };
-    loadRecipeCount();
-  }, [recipeCount]);
-  if (recipeCount === 0) {
-    return <span>No recipes</span>;
-  }
-  if (recipeCount === 1) {
-    return <span>1 recipe</span>;
-  }
-  return <span>{recipeCount} recipes</span>;
-};
-
 const UserList = (props) => {
   const [users, setUsers] = useState(props.users);
 
@@ -67,6 +43,31 @@ const UserList = (props) => {
   });
 
   return <div className="userList">{userNodes}</div>;
+};
+
+//recipeCount to be called inside the userNodes
+const UserRecipeCount = (props) => {
+  const [recipeCount, setCount] = useState(0);
+  useEffect(() => {
+    const loadRecipeCount = async () => {
+      const results = await helper.sendPost(
+        "/getUserRecipes",
+        //sets counting to true in post to get empty Object array only to minimize data load.
+        { username: props.username, counting: true },
+        "r",
+      );
+      setCount(results.recipes.length);
+    };
+    loadRecipeCount();
+  }, [recipeCount]);
+  //case handles for none and singular ("1 recipes" looks stupid and poorly made).
+  if (recipeCount === 0) {
+    return <span>No recipes</span>;
+  }
+  if (recipeCount === 1) {
+    return <span>1 recipe</span>;
+  }
+  return <span>{recipeCount} recipes</span>;
 };
 
 const App = () => {
