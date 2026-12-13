@@ -118,7 +118,7 @@ const toggleSave = (button, atHome) => {
 const togglePremium = () => {
   const ref = document.getElementById("premiumBase");
   ref.classList.toggle("premium");
-}
+};
 
 module.exports = {
   handleError,

@@ -1,4 +1,3 @@
-//CI passing comment here, workflows were disabled. This will be removed during the implementation of B & C.
 const models = require("../models");
 const Account = models.Account;
 const Recipe = models.Recipe;
@@ -87,7 +86,14 @@ const newpass = async (req, res) => {
   try {
     const hash = await Account.generateHash(pass);
     //retreives and updates old account password to newly hashed password
-    await Account.updateOne({username: username}, {$set: {password: hash}});
+    /*
+    found out how to use set from looking up "updateOne" in the MongoDB documentation, the finding the link to update operators.
+    LINK: https://www.mongodb.com/docs/manual/reference/mql/update/
+    */
+    await Account.updateOne(
+      { username: username },
+      { $set: { password: hash } },
+    );
     return res.json({ redirect: "/login" });
   } catch (err) {
     console.log(err);
@@ -124,6 +130,14 @@ const getUserData = async (req, res) => {
 const getSavedData = async (req, res) => {
   const query = { _id: req.session.account._id };
   try {
+    /*
+    I found the populate method when I realized that creating a Schema array would not scale well
+    on either axis (users and # of saved recipes). I then looked up how to retrieve Objects from other Objects, and saw
+    some people mention populating on StackExchange. I didn't wanna retrofit and copy/paste since if something goes wrong,
+    I would have to spend even longer debugging. I then looked at the examples in the Mongoose documentation and based it on
+    what I found there.
+    LINK: https://mongoosejs.com/docs/populate.html
+    */
     const docs = await Account.find(query)
       .populate("savedPosts")
       .select("savedPosts -_id")
@@ -151,6 +165,11 @@ const likePost = async (req, res) => {
   //check for same ID value in without literal
   if (!posts.some((post) => post._id.toString() === _id)) {
     //update post likeCount field
+    /*
+    I found updateOne because I remembered we used $inc in the class cat example, and looked it up in the MongoDB docs.
+    LINK: https://www.mongodb.com/docs/manual/reference/method/db.collection.updateone/
+    */
+
     try {
       await Recipe.updateOne({ _id: _id }, { $inc: { likeCount: 1 } });
     } catch (err) {
@@ -158,6 +177,11 @@ const likePost = async (req, res) => {
       return res.status(500).json({ error: "Error updating recipes!" });
     }
     //update the active user's likedPosts
+    /*
+    Similarly found $addToSet and $pull when I was looking up update operators in Mongoose docs
+    LINK: https://www.mongodb.com/docs/manual/reference/mql/update/
+    */
+
     try {
       await Account.updateOne(query, { $addToSet: { likedPosts: _id } });
     } catch (err) {
@@ -196,6 +220,10 @@ const savePost = async (req, res) => {
   }
   const posts = docs[0].savedPosts;
   //check for same ID value in without literal, and if user made the post
+  /*
+  .includes() wasn't working, so I looked at the list of Array methods on w3Schools for some ideas, and came across some().
+  LINK: https://www.w3schools.com/js/js_array_methods.asp
+  */
   if (!posts.some((post) => post._id.toString() === _id)) {
     //update the active user's likedPosts
     try {
@@ -218,18 +246,27 @@ const savePost = async (req, res) => {
 };
 
 //toggles user's premium status
-const premiumUser = async(req,res) => {
+const premiumUser = async (req, res) => {
   //updates user's premium bool
   const query = { _id: req.session.account._id };
-  try{
-    await Account.updateOne(query, [{$set: {hasPremium: {$not: "$hasPremium"}}}]);
-  }
-  catch(err){
+  /*
+  I had tried just straight inverting the bool, and that didn't work, so I looked up mongoose invert boolean.
+  The first StackExchange link (https://stackoverflow.com/questions/76089325/how-to-toggle-the-boolean-value-in-array-in-mongoose)
+  I found mentioned aggregate pipelines, so I looked those up in the MongoDB docs. 
+  I also saw $not there, and double checked how it worked as well for reasons described above. 
+  This also where the string literal came from.
+  LINK TO PIPELINE: https://www.mongodb.com/docs/manual/tutorial/update-documents-with-aggregation-pipeline/#std-label-updates-agg-pipeline
+  LINK TO NOT: https://www.mongodb.com/docs/manual/reference/mql/update/
+  */
+  try {
+    await Account.updateOne(query, [
+      { $set: { hasPremium: { $not: "$hasPremium" } } },
+    ]);
+  } catch (err) {
     console.log(err);
-    return res.status(500).json({error: "Error updating users!"});
+    return res.status(500).json({ error: "Error updating users!" });
   }
 };
-
 
 module.exports = {
   loginPage,

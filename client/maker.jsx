@@ -1,4 +1,3 @@
-import { set } from "mongoose";
 import _ from "underscore";
 
 const helper = require("./helper.js");
@@ -256,11 +255,6 @@ const SavedRecipeList = (props) => {
   return <div className="recipeList">{hasPremium && recipeNodes}</div>;
 };
 
-//Premium toggle bit - has pitch, gussied up toque, and a toggle switch
-//use transforms to do the toggle main trick
-//TOGGLE SWITCH: have enabled class and disabled class
-//enabled makes holder pill div green, circle transformed to right
-//red and left for disabled
 const PremiumMenu = (props) => {
   //checks for premium status
   const [hasPremium, setPremium] = useState(false);
@@ -286,10 +280,13 @@ const PremiumMenu = (props) => {
         <h2>JOIN TODAY</h2>
       </div>
       <div id="premiumBase" className={hasPremium && "premium"}>
-        <div id="premiumSwitch" onClick={() => {
-          helper.sendPost("/premium",{});
-          helper.togglePremium();
-        }}></div>
+        <div
+          id="premiumSwitch"
+          onClick={() => {
+            helper.sendPost("/premium", {});
+            helper.togglePremium();
+          }}
+        ></div>
       </div>
     </div>
   );
