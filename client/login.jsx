@@ -85,9 +85,9 @@ const SignupWindow = (props) => {
       <input id="pwd" type="password" name="pass" placeholder="password" />
       <label htmlFor="pass">Password: </label>
       <input
-        id="pass2"
+        id="pwd2"
         type="password"
-        name="pass2"
+        name="pw2"
         placeholder="retype password"
       />
       <input className="postForm" type="submit" value="Sign up" />
@@ -111,9 +111,9 @@ const NewPassWindow = (props) => {
       <input id="pwd" type="password" name="pass" placeholder="password" />
       <label htmlFor="pass">Password: </label>
       <input
-        id="pass2"
+        id="pwd2"
         type="password"
-        name="pass2"
+        name="pwd2"
         placeholder="retype password"
       />
       <input className="postForm" type="submit" value="Reset Password" />
