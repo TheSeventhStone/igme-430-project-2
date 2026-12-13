@@ -4,10 +4,9 @@ const { createRoot } = require("react-dom/client");
 
 const handleLogin = (e) => {
   e.preventDefault();
-  helper.hideError();
 
-  const username = e.target.querySelector("#user").value;
-  const pass = e.target.querySelector("#pass").value;
+  const username = e.target.querySelector("#uname").value;
+  const pass = e.target.querySelector("#pwd").value;
 
   if (!username || !pass) {
     helper.handleError("Username or password is empty!");
@@ -20,11 +19,10 @@ const handleLogin = (e) => {
 
 const handleSignup = (e) => {
   e.preventDefault();
-  helper.hideError();
 
-  const username = e.target.querySelector("#user").value;
-  const pass = e.target.querySelector("#pass").value;
-  const pass2 = e.target.querySelector("#pass2").value;
+  const username = e.target.querySelector("#uname").value;
+  const pass = e.target.querySelector("#pwd").value;
+  const pass2 = e.target.querySelector("#pwd2").value;
 
   if (!username || !pass || !pass2) {
     helper.handleError("All fields are required!");
@@ -49,13 +47,13 @@ const LoginWindow = (props) => {
         onSubmit={handleLogin}
         action="/login"
         method="POST"
-        className="mainForm"
+        className="credentials"
       >
         <label htmlFor="username">Username: </label>
-        <input id="user" type="text" name="username" placeholder="username" />
+        <input id="uname" type="text" name="username" placeholder="username" />
         <label htmlFor="pass">Password: </label>
-        <input id="pass" type="password" name="pass" placeholder="password" />
-        <input className="formSubmit" type="submit" value="Sign in" />
+        <input id="pwd" type="password" name="pass" placeholder="password" />
+        <input className="postForm" type="submit" value="Sign in" />
       </form>
       <button
         type="button"
@@ -79,12 +77,12 @@ const SignupWindow = (props) => {
       onSubmit={handleSignup}
       action="/signup"
       method="POST"
-      className="mainForm"
+      className="credentials"
     >
       <label htmlFor="username">Username: </label>
-      <input id="user" type="text" name="username" placeholder="username" />
+      <input id="uname" type="text" name="username" placeholder="username" />
       <label htmlFor="pass">Password: </label>
-      <input id="pass" type="password" name="pass" placeholder="password" />
+      <input id="pwd" type="password" name="pass" placeholder="password" />
       <label htmlFor="pass">Password: </label>
       <input
         id="pass2"
@@ -92,7 +90,7 @@ const SignupWindow = (props) => {
         name="pass2"
         placeholder="retype password"
       />
-      <input className="formSubmit" type="submit" value="Sign up" />
+      <input className="postForm" type="submit" value="Sign up" />
     </form>
   );
 };
@@ -105,12 +103,12 @@ const NewPassWindow = (props) => {
       onSubmit={handleSignup}
       action="/newpass"
       method="POST"
-      className="mainForm"
+      className="credentials"
     >
       <label htmlFor="username">Username: </label>
-      <input id="user" type="text" name="username" placeholder="username" />
+      <input id="uname" type="text" name="username" placeholder="username" />
       <label htmlFor="pass">Password: </label>
-      <input id="pass" type="password" name="pass" placeholder="password" />
+      <input id="pwd" type="password" name="pass" placeholder="password" />
       <label htmlFor="pass">Password: </label>
       <input
         id="pass2"
@@ -118,7 +116,7 @@ const NewPassWindow = (props) => {
         name="pass2"
         placeholder="retype password"
       />
-      <input className="formSubmit" type="submit" value="Reset Password" />
+      <input className="postForm" type="submit" value="Reset Password" />
     </form>
   );
 };

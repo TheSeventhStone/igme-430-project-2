@@ -6,14 +6,33 @@ const loginPage = (req, res) => {
   return res.render("login");
 };
 
-const browsePage = (req, res) => {
-  return res.render("browse");
+const browsePage = async (req, res) => {
+  //get user premium status, pass to handlebars
+  const query = { _id: req.session.account._id };
+  const premiumFind = await Account.findOne(query)
+    .select("hasPremium")
+    .lean()
+    .exec();
+  const premiumStatus = premiumFind.hasPremium;
+  return res.render("browse", { premiumStatus: premiumStatus });
 };
 
-const userPage = (req, res) => {
+const userPage = async (req, res) => {
+  //redirects blank user to browse
+  if (!req.params.username) {
+    return res.redirect("/browse");
+  }
+  //get user premium status, pass to handlebars
+  const query = { _id: req.session.account._id };
+  const premiumFind = await Account.findOne(query)
+    .select("hasPremium")
+    .lean()
+    .exec();
+  const premiumStatus = premiumFind.hasPremium;
   return res.render("users", {
     acct: req.params.username,
     logged: req.session.account.username,
+    premiumStatus: premiumStatus,
   });
 };
 

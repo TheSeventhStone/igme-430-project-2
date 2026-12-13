@@ -41,6 +41,7 @@ const router = (app) => {
   app.get("/logout", mid.requiresLogin, controllers.Account.logout);
   app.get("/browse", mid.requiresLogin, controllers.Account.browsePage);
   app.get("/users/:username", mid.requiresLogin, controllers.Account.userPage);
+  app.get("/users/", mid.requiresLogin, controllers.Account.userPage);
   app.post("/like", mid.requiresLogin, controllers.Account.likePost);
   app.post("/save", mid.requiresLogin, controllers.Account.savePost);
   app.post("/premium", mid.requiresLogin, controllers.Account.premiumUser);

@@ -6,24 +6,27 @@
     <link rel="stylesheet" type="text/css" href="/assets/style.css" />
   </head>
   <body>
-    <nav><a href="/login"><img
-          id="logo"
-          src="/assets/img/toque.svg"
-          alt="chef logo"
-        /></a>
-      <div class="navlink"><a href="/logout">Log out</a></div>
-      <div class="navlink"><a href="/browse">Browse</a></div>
+    <nav><a href="/login">
+        {{#if premiumStatus}}
+          <img
+            id="main-icon"
+            src="/assets/img/toque_premium.svg"
+            alt="user status"
+          />
+        {{else}}
+          <img id="main-icon" src="/assets/img/toque.svg" alt="user status" />
+        {{/if}}</a>
+      <div class="pageRef"><a href="/logout">Log out</a></div>
+      <div class="pageRef"><a href="/browse">Browse</a></div>
+      <div id="barTitle"><img
+          id="barIcon"
+          src="/assets/img/somerecipes.png"
+        /><h2>Somerecipes</h2></div>
     </nav>
 
     <section id="app">
 
     </section>
-
-    <div id="recipeMessage" class="hidden">
-      <img id="speech" src="/assets/img/speech.png" alt="speech box" />
-      <h3><span id="errorMessage"></span></h3>
-      <img id="schef" src="assets/img/schef.png" alt="The Swedish Chef" />
-    </div>
     <script src="/assets/browseBundle.js"></script>
   </body>
 </html>

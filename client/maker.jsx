@@ -7,7 +7,6 @@ const { createRoot } = require("react-dom/client");
 
 const handleRecipe = (e, onRecipeAdded) => {
   e.preventDefault();
-  helper.hideError();
 
   const name = e.target.querySelector("#recipeName").value;
   const ingredients = e.target.querySelector("#recipeIngredients").value;
@@ -115,7 +114,7 @@ const RecipeList = (props) => {
           <img
             src="assets/img/profile.svg"
             alt="recipe face"
-            className="recipeFace"
+            className="profile"
           />
           <h3 className="recipeName">{helper.fixSpecial(recipe.name)}</h3>
           <h3 className="recipeCreator">Created By: {recipe.creator}</h3>
@@ -203,7 +202,7 @@ const SavedRecipeList = (props) => {
           <img
             src="assets/img/profile.svg"
             alt="recipe face"
-            className="recipeFace"
+            className="profile"
           />
           <h3 className="recipeName">{helper.fixSpecial(recipe.name)}</h3>
           <h3 className="recipeCreator">Created By: {recipe.creator}</h3>

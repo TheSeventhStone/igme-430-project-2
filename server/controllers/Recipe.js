@@ -1,8 +1,16 @@
 const models = require("../models");
 const Recipe = models.Recipe;
+const Account = models.Account;
 
-const makerPage = (req, res) => {
-  res.render("app");
+const makerPage = async (req, res) => {
+  //get user premium status, pass to handlebars
+  const query = { _id: req.session.account._id };
+  const premiumFind = await Account.findOne(query)
+    .select("hasPremium")
+    .lean()
+    .exec();
+  const premiumStatus = premiumFind.hasPremium;
+  res.render("app", { premiumStatus: premiumStatus });
 };
 
 const getRecipes = async (req, res) => {

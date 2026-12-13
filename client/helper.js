@@ -3,8 +3,7 @@
    end in an error.
 */
 const handleError = (message) => {
-  document.getElementById("errorMessage").textContent = message;
-  document.getElementById("recipeMessage").classList.remove("hidden");
+  window.alert(message);
 };
 
 /* Sends post requests to the server using fetch. Will look for various
@@ -20,7 +19,6 @@ const sendPost = async (url, data, handler) => {
   });
 
   const result = await response.json();
-  document.getElementById("recipeMessage").classList.add("hidden");
 
   if (result.redirect) {
     window.location = result.redirect;
@@ -38,10 +36,6 @@ const sendPost = async (url, data, handler) => {
       handler(result);
     }
   }
-};
-
-const hideError = () => {
-  document.getElementById("recipeMessage").classList.add("hidden");
 };
 
 //handles special characters in text inputs, restores to text AFTER the processing for safety purposes
@@ -140,7 +134,6 @@ const togglePremium = () => {
 module.exports = {
   handleError,
   sendPost,
-  hideError,
   fixSpecial,
   toggleDrop,
   toggleLike,

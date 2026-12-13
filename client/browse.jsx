@@ -31,7 +31,7 @@ const UserList = (props) => {
           <img
             src="assets/img/profile.svg"
             alt="profile"
-            className="recipeFace"
+            className="profile"
           />
         </a>
         <h3 className="recipeName">{user.username}</h3>

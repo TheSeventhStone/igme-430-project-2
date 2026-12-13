@@ -6,12 +6,14 @@ const React = require("react");
 const { useState, useEffect } = React;
 const { createRoot } = require("react-dom/client");
 
+
+//externalized var to save premium status outside of the checks to avoid extra calls
 const RecipeList = (props) => {
   const [recipes, setRecipes] = useState(props.recipes);
   //likes - data storage structre is [ObjectIDs] and [JSON object] inside a nested array
   const [userData, setUserData] = useState([[], [{}]]);
   const [hasPremium, setPremium] = useState(false);
-
+  
   useEffect(() => {
     const loadRecipeCount = async () => {
       const results = await helper.sendPost(
@@ -72,7 +74,7 @@ const RecipeList = (props) => {
           <img
             src="../assets/img/profile.svg"
             alt="recipe face"
-            className="recipeFace"
+            className="profile"
           />
           <h3 className="recipeName">{helper.fixSpecial(recipe.name)}</h3>
           <h3 className="recipeCreator">Created By: {recipe.creator}</h3>
