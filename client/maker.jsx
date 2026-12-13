@@ -29,37 +29,38 @@ const handleRecipe = (e, onRecipeAdded) => {
 
 const RecipeForm = (props) => {
   return (
-    <form
-      id="recipeForm"
-      onSubmit={(e) => handleRecipe(e, props.triggerReload)}
-      name="recipeForm"
-      action="/maker"
-      method="POST"
-      className="recipeForm"
-    >
-      <label htmlFor="name">Name: </label>
-      <input
-        id="recipeName"
-        type="text"
-        name="name"
-        placeholder="Recipe name"
-      />
-      <label htmlFor="ingredients">Ingredients: </label>
-      <textarea
-        id="recipeIngredients"
-        type="text"
-        name="ingredients"
-        placeholder="Recipe ingredients"
-      />
-      <label htmlFor="instructions">Instructions: </label>
-      <textarea
-        id="recipeInstructions"
-        type="text"
-        name="instructions"
-        placeholder="Recipe instructions"
-      />
-      <input className="makeRecipeSubmit" type="submit" value="Make Recipe" />
-    </form>
+      <form
+        id="recipeForm"
+        onSubmit={(e) => handleRecipe(e, props.triggerReload)}
+        name="recipeForm"
+        action="/maker"
+        method="POST"
+        className="recipeForm"
+      >
+        <label htmlFor="name">Name: </label>
+        <input
+          id="recipeName"
+          type="text"
+          name="name"
+          placeholder="Recipe name"
+        />
+        <label htmlFor="ingredients">Ingredients: </label>
+        <textarea
+          id="recipeIngredients"
+          type="text"
+          name="ingredients"
+          placeholder="Recipe ingredients"
+        />
+        <label htmlFor="instructions">Instructions: </label>
+        <textarea
+          id="recipeInstructions"
+          type="text"
+          name="instructions"
+          placeholder="Recipe instructions"
+        />
+        <input className="makeRecipeSubmit" type="submit" value="Make Recipe" />
+        <PremiumMenu />
+      </form>
   );
 };
 
@@ -251,6 +252,32 @@ const SavedRecipeList = (props) => {
   });
 
   return <div className="recipeList">{recipeNodes}</div>;
+};
+
+//Premium toggle bit - has pitch, gussied up toque, and a toggle switch
+//use transforms to do the toggle main trick
+//TOGGLE SWITCH: have enabled class and disabled class
+//enabled makes holder pill div green, circle transformed to right
+//red and left for disabled
+const PremiumMenu = (props) => {
+  return (
+    <div id="premiumBox">
+      <img id="premiumLogo" src="assets/img/toque_premium.svg"></img>
+      <div id="premiumText">
+        <h3>Tired of digging around for your favorite recipes?</h3>
+        <p>
+          With Somerecipes Premium™ you can save your favorite recipes and cook
+          them with ease!*
+        </p>
+        <p id="disclaimer">
+          *Somerecipes is not responsible for failed executions of said recipes
+          and only refers to increased availabilty of information.
+        </p>
+        <h2>JOIN TODAY</h2>
+      </div>
+      <div id="premiumBase"><div id="premiumSwitch"></div></div>
+      </div>
+  );
 };
 
 const App = () => {
