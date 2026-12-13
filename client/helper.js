@@ -114,6 +114,11 @@ const toggleSave = (button, atHome) => {
     }
   }
 };
+//handles premium switch for homepage
+const togglePremium = () => {
+  const ref = document.getElementById("premiumBase");
+  ref.classList.toggle("premium");
+}
 
 module.exports = {
   handleError,
@@ -123,4 +128,5 @@ module.exports = {
   toggleDrop,
   toggleLike,
   toggleSave,
+  togglePremium,
 };

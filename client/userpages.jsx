@@ -10,6 +10,7 @@ const RecipeList = (props) => {
   const [recipes, setRecipes] = useState(props.recipes);
   //likes
   const [userData, setUserData] = useState([[], [{}]]);
+  const [hasPremium, setPremium] = useState(false);
 
   useEffect(() => {
     const loadRecipeCount = async () => {
@@ -29,9 +30,10 @@ const RecipeList = (props) => {
       const saveData = await saveResponse.json();
       const arrData = [
         data.userData[0].likedPosts,
-        saveData.userData[0].savedPosts,
+        saveData.userData[0].savedPosts
       ];
       setUserData(arrData);
+      setPremium(data.userData[0].hasPremium);
     };
     loadLikedPosts();
   }, [props.reloadRecipes]);
@@ -104,7 +106,7 @@ const RecipeList = (props) => {
           <div className="saveButton" id={saveID}>
             <button
               type="button"
-              className={isSelfMade && "hidden"}
+              className={(isSelfMade || !hasPremium) && "hidden"}
               onClick={() => {
                 helper.sendPost("/save", { _id });
                 helper.toggleSave(saveID, false);

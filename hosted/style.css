@@ -406,6 +406,13 @@ h3.recipeAge {
   width:10rem;
   background-color: grey;
   border-radius:5rem;
+  display: flex;
+  justify-content: left;
+}
+#premiumBase.premium{
+  background-color: lightgreen;
+  border-radius:5rem;
+  justify-content:right;
 }
 #premiumSwitch{
   background-color: white;

@@ -110,7 +110,7 @@ const getUserData = async (req, res) => {
   const query = { _id: req.session.account._id };
   try {
     const docs = await Account.find(query)
-      .select("likedPosts savedPosts")
+      .select("likedPosts savedPosts hasPremium")
       .lean()
       .exec();
     return res.json({ userData: docs });
@@ -217,6 +217,20 @@ const savePost = async (req, res) => {
   }
 };
 
+//toggles user's premium status
+const premiumUser = async(req,res) => {
+  //updates user's premium bool
+  const query = { _id: req.session.account._id };
+  try{
+    await Account.updateOne(query, {$set: {hasPremium: {$not: {hasPremium}}}});
+  }
+  catch(err){
+    console.log(err);
+    return res.status(500).json({error: "Error updating users!"});
+  }
+};
+
+
 module.exports = {
   loginPage,
   login,
@@ -230,4 +244,5 @@ module.exports = {
   getSavedData,
   likePost,
   savePost,
+  premiumUser,
 };

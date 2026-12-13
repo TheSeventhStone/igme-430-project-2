@@ -29,38 +29,38 @@ const handleRecipe = (e, onRecipeAdded) => {
 
 const RecipeForm = (props) => {
   return (
-      <form
-        id="recipeForm"
-        onSubmit={(e) => handleRecipe(e, props.triggerReload)}
-        name="recipeForm"
-        action="/maker"
-        method="POST"
-        className="recipeForm"
-      >
-        <label htmlFor="name">Name: </label>
-        <input
-          id="recipeName"
-          type="text"
-          name="name"
-          placeholder="Recipe name"
-        />
-        <label htmlFor="ingredients">Ingredients: </label>
-        <textarea
-          id="recipeIngredients"
-          type="text"
-          name="ingredients"
-          placeholder="Recipe ingredients"
-        />
-        <label htmlFor="instructions">Instructions: </label>
-        <textarea
-          id="recipeInstructions"
-          type="text"
-          name="instructions"
-          placeholder="Recipe instructions"
-        />
-        <input className="makeRecipeSubmit" type="submit" value="Make Recipe" />
-        <PremiumMenu />
-      </form>
+    <form
+      id="recipeForm"
+      onSubmit={(e) => handleRecipe(e, props.triggerReload)}
+      name="recipeForm"
+      action="/maker"
+      method="POST"
+      className="recipeForm"
+    >
+      <label htmlFor="name">Name: </label>
+      <input
+        id="recipeName"
+        type="text"
+        name="name"
+        placeholder="Recipe name"
+      />
+      <label htmlFor="ingredients">Ingredients: </label>
+      <textarea
+        id="recipeIngredients"
+        type="text"
+        name="ingredients"
+        placeholder="Recipe ingredients"
+      />
+      <label htmlFor="instructions">Instructions: </label>
+      <textarea
+        id="recipeInstructions"
+        type="text"
+        name="instructions"
+        placeholder="Recipe instructions"
+      />
+      <input className="makeRecipeSubmit" type="submit" value="Make Recipe" />
+      <PremiumMenu />
+    </form>
   );
 };
 
@@ -261,9 +261,13 @@ const SavedRecipeList = (props) => {
 //red and left for disabled
 const PremiumMenu = (props) => {
   //checks for premium status
+  const [hasPremium, setPremium] = useState(false);
   const checkPremium = async () => {
-    
+    const response = await fetch("/getUserData");
+    const data = await response.json();
+    setPremium(data.userData[0].hasPremium);
   };
+  checkPremium();
   return (
     <div id="premiumBox">
       <img id="premiumLogo" src="assets/img/toque_premium.svg"></img>
@@ -279,8 +283,13 @@ const PremiumMenu = (props) => {
         </p>
         <h2>JOIN TODAY</h2>
       </div>
-      <div id="premiumBase"><div id="premiumSwitch"></div></div>
+      <div id="premiumBase" className={hasPremium && "premium"}>
+        <div id="premiumSwitch" onClick={() => {
+          helper.sendPost("/premium",{});
+          helper.togglePremium();
+        }}></div>
       </div>
+    </div>
   );
 };
 
