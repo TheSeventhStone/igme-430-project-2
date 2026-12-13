@@ -62,7 +62,6 @@ const toggleDrop = (id, button, isUsers) => {
   const down = "assets/img/dropdown.svg";
   const up = "assets/img/dropup.svg";
   document.getElementById(id).classList.toggle("hidden");
-  console.log(document.getElementById(button).querySelector("img").src);
 
   if (!isUsers) {
     if (

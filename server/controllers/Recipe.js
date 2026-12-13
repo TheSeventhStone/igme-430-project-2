@@ -13,8 +13,8 @@ const getRecipes = async (req, res) => {
       .lean()
       .exec();
     return res.json({ recipes: docs, likes: req.session.account._id });
-  } catch (err) {
-    console.log(err);
+  } catch {
+    // console.log(err);
     return res.status(500).json({ error: "Error retrieving recipes!" });
   }
 };
@@ -41,8 +41,8 @@ const getUserRecipes = async (req, res) => {
     }
 
     return res.json({ recipes: docs });
-  } catch (err) {
-    console.log(err);
+  } catch {
+    // console.log(err);
     return res.status(500).json({ error: "Error retrieving recipes!" });
   }
 };

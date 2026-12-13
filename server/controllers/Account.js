@@ -61,7 +61,7 @@ const signup = async (req, res) => {
     req.session.account = Account.toAPI(newAccount);
     return res.json({ redirect: "/maker" });
   } catch (err) {
-    console.log(err);
+    //console.log(err);
     if (err.code === 11000) {
       return res.status(400).json({ error: "Username already in use!" });
     }
@@ -95,8 +95,8 @@ const newpass = async (req, res) => {
       { $set: { password: hash } },
     );
     return res.json({ redirect: "/login" });
-  } catch (err) {
-    console.log(err);
+  } catch {
+    // console.log(err);
     return res.status(500).json({ error: "An error occured!" });
   }
 };
@@ -105,8 +105,8 @@ const getUsers = async (req, res) => {
   try {
     const docs = await Account.find().select("username _id").lean().exec();
     return res.json({ users: docs });
-  } catch (err) {
-    console.log(err);
+  } catch {
+    // console.log(err);
     return res.status(500).json({ error: "Error retrieving users!" });
   }
 };
@@ -120,8 +120,8 @@ const getUserData = async (req, res) => {
       .lean()
       .exec();
     return res.json({ userData: docs });
-  } catch (err) {
-    console.log(err);
+  } catch {
+    // console.log(err);
     return res.status(500).json({ error: "Error retrieving user data!" });
   }
 };
@@ -143,10 +143,9 @@ const getSavedData = async (req, res) => {
       .select("savedPosts -_id")
       .lean()
       .exec();
-    console.log(docs);
     return res.json({ userData: docs });
-  } catch (err) {
-    console.log(err);
+  } catch {
+    // console.log(err);
     return res.status(500).json({ error: "Error retrieving user data!" });
   }
 };
@@ -157,8 +156,8 @@ const likePost = async (req, res) => {
   let docs;
   try {
     docs = await Account.find(query).select("likedPosts _id").lean().exec();
-  } catch (err) {
-    console.log(err);
+  } catch {
+    // console.log(err);
     return res.status(500).json({ error: "Error retrieving users!" });
   }
   const posts = docs[0].likedPosts;
@@ -172,8 +171,8 @@ const likePost = async (req, res) => {
 
     try {
       await Recipe.updateOne({ _id: _id }, { $inc: { likeCount: 1 } });
-    } catch (err) {
-      console.log(err);
+    } catch {
+      // console.log(err);
       return res.status(500).json({ error: "Error updating recipes!" });
     }
     //update the active user's likedPosts
@@ -184,8 +183,8 @@ const likePost = async (req, res) => {
 
     try {
       await Account.updateOne(query, { $addToSet: { likedPosts: _id } });
-    } catch (err) {
-      console.log(err);
+    } catch {
+      // console.log(err);
       return res.status(500).json({ error: "Error updating users!" });
     }
   }
@@ -194,15 +193,15 @@ const likePost = async (req, res) => {
     //decrement likeCount
     try {
       await Recipe.updateOne({ _id: _id }, { $inc: { likeCount: -1 } });
-    } catch (err) {
-      console.log(err);
+    } catch {
+      // console.log(err);
       return res.status(500).json({ error: "Error updating recipes!" });
     }
     //update the active user's likedPosts
     try {
       await Account.updateOne(query, { $pull: { likedPosts: _id } });
-    } catch (err) {
-      console.log(err);
+    } catch {
+      // console.log(err);
       return res.status(500).json({ error: "Error updating users!" });
     }
   }
@@ -214,8 +213,8 @@ const savePost = async (req, res) => {
   let docs;
   try {
     docs = await Account.find(query).select("savedPosts _id").lean().exec();
-  } catch (err) {
-    console.log(err);
+  } catch {
+    // console.log(err);
     return res.status(500).json({ error: "Error retrieving users!" });
   }
   const posts = docs[0].savedPosts;
@@ -228,8 +227,8 @@ const savePost = async (req, res) => {
     //update the active user's likedPosts
     try {
       await Account.updateOne(query, { $addToSet: { savedPosts: _id } });
-    } catch (err) {
-      console.log(err);
+    } catch {
+      // console.log(err);
       return res.status(500).json({ error: "Error updating users!" });
     }
   }
@@ -238,8 +237,8 @@ const savePost = async (req, res) => {
     //update the active user's likedPosts
     try {
       await Account.updateOne(query, { $pull: { savedPosts: _id } });
-    } catch (err) {
-      console.log(err);
+    } catch {
+      // console.log(err);
       return res.status(500).json({ error: "Error updating users!" });
     }
   }
@@ -262,8 +261,8 @@ const premiumUser = async (req, res) => {
     await Account.updateOne(query, [
       { $set: { hasPremium: { $not: "$hasPremium" } } },
     ]);
-  } catch (err) {
-    console.log(err);
+  } catch {
+    // console.log(err);
     return res.status(500).json({ error: "Error updating users!" });
   }
 };

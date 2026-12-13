@@ -63,7 +63,6 @@ const RecipeList = (props) => {
         isSaved = true;
       }
     });
-    console.log(isSelfMade);
     return (
       <div
         key={recipe.id}
@@ -143,7 +142,6 @@ const App = () => {
   const [reloadRecipes, setReloadRecipes] = useState(false);
   const _ACCOUNT = document.getElementById("app").dataset.slug;
   const _CURRENT = document.getElementById("app").dataset.current;
-  console.log(_ACCOUNT);
 
   return (
     <div id="homepage">
