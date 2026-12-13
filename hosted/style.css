@@ -37,7 +37,7 @@ nav {
 #barTitle {
   display: flex;
   flex-direction: row;
-  transform: translateX(-70rem);
+  transform: translateX(-59rem);
   font-size: 2rem;
   align-items: center;
 }
