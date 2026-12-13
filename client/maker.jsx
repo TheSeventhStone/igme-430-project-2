@@ -92,11 +92,23 @@ const RecipeList = (props) => {
   }
 
   const recipeNodes = recipes.map((recipe) => {
+    /*
+    I began using UUIDs when I realized I would need unique IDs to grab the right elements.
+    I clicked the first StackExchange link (https://stackoverflow.com/questions/3231459/how-can-i-create-unique-ids-with-javascript)
+    I found, and saw crypto.randomUUID() mentioned, and decided this would be the easiest way to track items for updating dropdowns,
+    likes, etc.
+    */
     let recipeID = crypto.randomUUID();
     let buttonID = crypto.randomUUID();
     let likeID = crypto.randomUUID();
     let _id = recipe._id;
+    //See notes on finding discovering some() in controllers/Account.js
     let isLiked = userData.some((post) => post === _id);
+    /*
+    I found String.fromCodePoint when I looked up "how to convert symbol unicode into character js"
+    and found this (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/fromCharCode)
+    link to String.fromCharCode(). In the documentation, it reccommended the codePoint alternative for symbols.
+    */
     return (
       <div key={recipe.id} className="recipe">
         <div className="recipeLabel">
