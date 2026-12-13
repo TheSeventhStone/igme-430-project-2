@@ -44,6 +44,12 @@ const hideError = () => {
 };
 
 //handles special characters in text inputs, restores to text AFTER the processing for safety purposes
+/*
+I based what I wrote here off of this link (https://stackoverflow.com/questions/73826428/display-apostrophe-in-jsx-react)
+that I found when I looked up "how to get apostrophe instead of scrambled text jsx"
+(my first recipe I tested was "S'mores" and it did NOT look good).
+It led me to DOMParser, which I double-checked how to use in MDN Web Docs (https://developer.mozilla.org/en-US/docs/Web/API/DOMParser).
+*/
 const fixSpecial = (text) => {
   const dom = new DOMParser();
   const fixedText = dom.parseFromString(text, "text/html");
@@ -68,7 +74,9 @@ const toggleDrop = (id, button, isUsers) => {
     } else {
       document.getElementById(button).firstChild.src = down;
     }
-  } else {
+  }
+  //handles userpage version, which reads as a level lower due to slug usage.
+  else {
     if (
       document
         .getElementById(button)
@@ -82,7 +90,10 @@ const toggleDrop = (id, button, isUsers) => {
   }
 };
 
-//handles like button for recipes
+/*
+handles visual fidelity of the like button for recipes.
+By changing the CSS, the user can see an emulation of the backend database changes without having to reload the whole page.
+*/
 const toggleLike = (button) => {
   const icons = document.getElementById(button).firstChild.children;
   const count = document.getElementById(button).lastChild;
@@ -96,7 +107,10 @@ const toggleLike = (button) => {
   icons[1].classList.toggle("hidden");
 };
 
-//handles saved button for recipes
+/*
+handles visual fidelity of the save button for recipes.
+By changing the CSS, the user can see an emulation of the backend database changes without having to reload the whole page.
+*/
 const toggleSave = (button, atHome) => {
   const save = "Save";
   const del = "Remove";
@@ -114,7 +128,10 @@ const toggleSave = (button, atHome) => {
     }
   }
 };
-//handles premium switch for homepage
+/*
+handles visual fidelity of the premium switch for the homepage.
+By changing the CSS, the user can see an emulation of the backend database changes without having to reload the whole page.
+*/
 const togglePremium = () => {
   const ref = document.getElementById("premiumBase");
   ref.classList.toggle("premium");
