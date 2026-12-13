@@ -260,6 +260,10 @@ const SavedRecipeList = (props) => {
 //enabled makes holder pill div green, circle transformed to right
 //red and left for disabled
 const PremiumMenu = (props) => {
+  //checks for premium status
+  const checkPremium = async () => {
+    
+  };
   return (
     <div id="premiumBox">
       <img id="premiumLogo" src="assets/img/toque_premium.svg"></img>
