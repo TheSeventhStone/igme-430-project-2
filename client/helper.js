@@ -31,6 +31,7 @@ const sendPost = async (url, data, handler) => {
   }
 
   if (handler) {
+    //flag setup added so I could retreive post data when sending the like queries, etc.
     if (handler === "r") {
       return result;
     } else {

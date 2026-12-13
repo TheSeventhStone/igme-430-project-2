@@ -8,7 +8,7 @@ const { createRoot } = require("react-dom/client");
 
 const RecipeList = (props) => {
   const [recipes, setRecipes] = useState(props.recipes);
-  //likes
+  //likes - data storage structre is [ObjectIDs] and [JSON object] inside a nested array
   const [userData, setUserData] = useState([[], [{}]]);
   const [hasPremium, setPremium] = useState(false);
 
@@ -30,7 +30,7 @@ const RecipeList = (props) => {
       const saveData = await saveResponse.json();
       const arrData = [
         data.userData[0].likedPosts,
-        saveData.userData[0].savedPosts
+        saveData.userData[0].savedPosts,
       ];
       setUserData(arrData);
       setPremium(data.userData[0].hasPremium);
@@ -45,14 +45,15 @@ const RecipeList = (props) => {
       </div>
     );
   }
-  
 
   const recipeNodes = recipes.map((recipe) => {
+    //see notes on UUID discovery in maker.jsx
     let recipeID = crypto.randomUUID();
     let buttonID = crypto.randomUUID();
     let likeID = crypto.randomUUID();
     let saveID = crypto.randomUUID();
     let _id = recipe._id;
+    //see notes on discovery of some() in controllers/Account.js
     let isLiked = userData[0].some((post) => post === _id);
     //protection from saving logged in user recipes to avoid complications
     let isSelfMade = recipe.creator === props.current;
@@ -109,6 +110,7 @@ const RecipeList = (props) => {
               className={(isSelfMade || !hasPremium) && "hidden"}
               onClick={() => {
                 helper.sendPost("/save", { _id });
+                //atHome is false to class toggle instead of adding "hidden" to whole recipe block.
                 helper.toggleSave(saveID, false);
               }}
             >
