@@ -1,25 +1,35 @@
 <html lang="en">
-<head>
-  <meta charset="utf-8"/>
-  <title>Somerecipes</title>
-  <link rel="shortcut icon" href="/assets/img/favicon.png"/>
-  <link rel="stylesheet" type="text/css" href="/assets/style.css"/>
-</head>
-<body>
-  <nav><a href="/login"><img id="logo" src="/assets/img/toque.svg" alt="face logo"/></a>
-    <div class="navlink"><a href="/logout">Log out</a></div>
-    <div class="navlink"><a href="/browse">Browse</a></div>
-  </nav>
+  <head>
+    <meta charset="utf-8" />
+    <title>Somerecipes</title>
+    <link rel="shortcut icon" href="/assets/img/favicon.png" />
+    <link rel="stylesheet" type="text/css" href="/assets/style.css" />
+  </head>
+  <body>
+    <nav><a href="/login"><img
+          id="logo"
+          src="/assets/img/toque.svg"
+          alt="face logo"
+        /></a>
+      <div class="navlink"><a href="/logout">Log out</a></div>
+      <div class="navlink"><a href="/browse">Browse</a></div>
+    </nav>
 
-  <section id="app" data-slug = "{{acct}}" data-current = "{{logged}}">
+    {{! Figured out this segment when I tried to handle params, and I couldn't run local scripts.
+    As such, I looked up "how to save passed params for jsx in html no self script", and found a stackExchange page that mentioned
+    and easier way to do it (https://stackoverflow.com/questions/63642092/how-to-pass-parameters-to-script-tag-in-reactjs).
+    I was curious, but I wanted to get how it works just in case, so I looked up dataset html, 
+    and went to the first MDN doc link I found (https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dataset).
+     }}
+    <section id="app" data-slug="{{acct}}" data-current="{{logged}}">
 
-  </section>
+    </section>
 
-  <div id="recipeMessage" class='hidden'>
-    <img id="speech" src="/assets/img/speech.png" alt="speech box"/>
-    <h3><span id="errorMessage"></span></h3>
-    <img id="schef" src="assets/img/schef.png" alt="The Swedish Chef"/>
-  </div>
-  <script src="/assets/usersBundle.js"></script>
-</body>
+    <div id="recipeMessage" class="hidden">
+      <img id="speech" src="/assets/img/speech.png" alt="speech box" />
+      <h3><span id="errorMessage"></span></h3>
+      <img id="schef" src="assets/img/schef.png" alt="The Swedish Chef" />
+    </div>
+    <script src="/assets/usersBundle.js"></script>
+  </body>
 </html>
